@@ -10,6 +10,7 @@ import {
 } from "@constants";
 import { AppState } from "@core/appState";
 import { t } from "@core/i18n";
+import { getTranslationPreference, translateWithAi } from "@modules/aiTranslation/client";
 import type { LyricSourceResultWithMeta } from "@modules/lyrics/lyrics";
 import type { LyricContributor, LyricPart } from "@modules/lyrics/providers/shared";
 import { createScriptClassifier, type ScriptClassifier } from "@modules/lyrics/nonLatinScript";
@@ -26,6 +27,7 @@ import {
   createLyricsWrapper,
   flushLoader,
   renderLoader,
+  showLyricsMessage,
   setFullscreenNoLyricsState,
 } from "@modules/ui/dom";
 import { mainView } from "@modules/ui/mainLyricsView";
@@ -155,6 +157,7 @@ export function processLyrics(
  */
 /** Names the lyrics on screen in the logs, so a later swap can say what it replaced. */
 let shownLyricsLabel: string | null = null;
+let decorationController: AbortController | undefined;
 
 function lyricsLabel(data: LyricSourceResultWithMeta): string {
   return data.providerKey ? `${data.source} [${data.providerKey}]` : String(data.source);
@@ -168,7 +171,10 @@ function injectLyrics(
   replacing = false
 ): void {
   const injectionId = AppState.currentInjectionId;
-  const isStale = () => AppState.currentInjectionId !== injectionId;
+  decorationController?.abort();
+  decorationController = new AbortController();
+  const lifetime = signal ? AbortSignal.any([signal, decorationController.signal]) : decorationController.signal;
+  const isStale = () => lifetime.aborted || AppState.currentInjectionId !== injectionId;
 
   const lyrics = data.lyrics!;
   const scripts = createScriptClassifier(lyrics.map(item => item.words));
@@ -257,13 +263,15 @@ function injectLyrics(
     addNoLyricsButton(data.song, data.artist, data.album, data.duration, data.videoId);
   }
 
-  void processBatchTranslationsAndRomanizations(doc, data, lines, scripts, isStale, signal);
+  if (!noLyrics && lines.length) {
+    void processBatchTranslationsAndRomanizations(doc, data, lines, scripts, isStale, lifetime);
+  }
 
   AppState.areLyricsTicking = true;
   mainView.relayout();
   if (!keepLoaderVisible) {
     requestAnimationFrame(() => {
-      if (!isStale() && !signal?.aborted) flushLoader(allZero && !noLyrics);
+      if (!isStale()) flushLoader(allZero && !noLyrics);
     });
   }
   if (allZero) {
@@ -282,17 +290,20 @@ async function processBatchTranslationsAndRomanizations(
   linesData: readonly LineData[],
   scripts: ScriptClassifier,
   isStale: () => boolean,
-  signal?: AbortSignal
+  signal: AbortSignal
 ): Promise<void> {
   const lyrics = data.lyrics!;
   const targetTranslationLang = AppState.translationLanguage;
   const isRomanizationEnabled = AppState.isRomanizationEnabled;
   const isTranslateEnabled = AppState.isTranslateEnabled;
+  const preference = isTranslateEnabled ? await getTranslationPreference() : null;
+  if (isStale()) return;
 
   const romanizationBatch: { index: number; text: string }[] = [];
   const translationBatch: { index: number; text: string }[] = [];
 
   let sourceLanguage = data.language;
+  let didInjectCachedContent = false;
 
   // 1. Identify what needs to be translated/romanized
   lyrics.forEach((item, index) => {
@@ -326,6 +337,7 @@ async function processBatchTranslationsAndRomanizations(
             romanization: romanizedResult,
             timedRomanization: timedRomanization ?? undefined,
           });
+          didInjectCachedContent = true;
         }
       } else {
         const shouldRomanize =
@@ -355,7 +367,7 @@ async function processBatchTranslationsAndRomanizations(
       } else if (item.translation && findBestLanguageMatch(targetTranslationLang, [item.translation.lang])) {
         translationResult = item.translation.text;
         translationLanguage = item.translation.lang;
-      } else {
+      } else if (preference?.engine === "google") {
         const cached = getTranslationFromCache(item.words, targetTranslationLang);
         if (cached && !isTranslationDisabledForLang(cached.originalLanguage)) {
           translationResult = cached.translatedText;
@@ -365,11 +377,21 @@ async function processBatchTranslationsAndRomanizations(
       if (translationResult && !isSameText(translationResult, item.words)) {
         injectTranslation(doc, lyricElement, translationResult, translationLanguage);
         recordLyricDecoration(index, { translation: translationResult, translationLanguage });
+        didInjectCachedContent = true;
       } else if (sourceLanguage !== targetTranslationLang || scripts.hasNonLatinScript(item.words) || !sourceLanguage) {
-        translationBatch.push({ index, text: item.words });
+        if (preference?.engine === "ai") {
+          if (AppState.lyricData?.isProvisional || (scriptLanguage && isTranslationDisabledForLang(scriptLanguage)))
+            return;
+          const text = item.words.trim();
+          if (text && text !== "♪") translationBatch.push({ index, text });
+        } else {
+          translationBatch.push({ index, text: item.words });
+        }
       }
     }
   });
+
+  if (didInjectCachedContent && isTranslateEnabled) publishSecondaryViews();
 
   if (isStale()) return;
 
@@ -409,7 +431,27 @@ async function processBatchTranslationsAndRomanizations(
     );
   }
 
-  if (translationBatch.length > 0) {
+  if (translationBatch.length && !preference) {
+    showLyricsMessage(t("options_translation_engineSaveFailed"));
+  } else if (translationBatch.length && preference?.engine === "ai") {
+    promises.push(
+      translateWithAi(preference.revision, targetTranslationLang, sourceLanguage, translationBatch, signal, results => {
+        if (isStale()) return;
+        const changes: LyricDecorations = {};
+        for (const { id, text, sourceLanguage: detected } of results) {
+          const original = lyrics[id]?.words;
+          if (!text || !original || isSameText(text, original)) continue;
+          if (isTranslationDisabledForLang(scripts.detectScriptLanguage(original) || detected || sourceLanguage || ""))
+            continue;
+          injectTranslation(doc, linesData[id].lyricElement, text, targetTranslationLang);
+          const decoration = { translation: text, translationLanguage: targetTranslationLang };
+          recordLyricDecoration(id, decoration);
+          changes[id] = AppState.lyricDecorations[id];
+        }
+        if (Object.keys(changes).length) publishSecondaryViews(changes);
+      })
+    );
+  } else if (translationBatch.length > 0) {
     promises.push(
       (async () => {
         const response = await translateBatch({

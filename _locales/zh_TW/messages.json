@@ -383,6 +383,266 @@
     "message": "翻譯歌詞",
     "description": "Translate song lyrics setting label"
   },
+  "options_translation_engine": {
+    "message": "翻譯引擎",
+    "description": "Translation engine setting label"
+  },
+  "options_translation_engineBuiltin": {
+    "message": "內建翻譯",
+    "description": "Default translation engine"
+  },
+  "options_translation_current": {
+    "message": "目前的引擎",
+    "description": "Selected translation engine"
+  },
+  "options_translation_useBuiltin": {
+    "message": "改用內建翻譯",
+    "description": "Switch back to the default translation engine"
+  },
+  "options_translation_disabledHint": {
+    "message": "歌詞翻譯已關閉。請在擴充功能的語言設定中開啟歌詞翻譯。",
+    "description": "Reminder for the separate lyrics translation switch"
+  },
+  "options_translation_advanced": {
+    "message": "進階設定",
+    "description": "Disclosure for optional generation settings"
+  },
+  "options_translation_aiModelHint": {
+    "message": "輸入服務供應商提供的模型 ID",
+    "description": "Model identifier hint"
+  },
+  "options_translation_unsaved": {
+    "message": "變更尚未儲存",
+    "description": "Translation form has unsaved edits"
+  },
+  "options_translation_saving": {
+    "message": "儲存中…",
+    "description": "Translation settings save in progress"
+  },
+  "options_translation_savedNeedsAccess": {
+    "message": "設定已儲存。請再次按下儲存並允許存取端點，即可開始翻譯。",
+    "description": "Saved credentials with pending host permission"
+  },
+  "options_translation_stale": {
+    "message": "其他分頁已變更設定。請重新載入此頁後再儲存。",
+    "description": "Concurrent settings update"
+  },
+  "options_translation_engineAi": {
+    "message": "AI（相容於 OpenAI）",
+    "description": "Custom AI translation engine name"
+  },
+  "options_translation_engineSave": {
+    "message": "儲存並使用 AI",
+    "description": "Button that saves the selected translation engine"
+  },
+  "options_translation_engineApplied": {
+    "message": "已儲存翻譯設定。",
+    "description": "Status after saving the translation engine"
+  },
+  "options_translation_engineSaveFailed": {
+    "message": "無法載入或套用翻譯引擎設定。",
+    "description": "Translation settings storage error"
+  },
+  "options_translation_aiEndpoint": {
+    "message": "API 基底網址或端點",
+    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+  },
+  "options_translation_aiModel": {
+    "message": "模型 ID",
+    "description": "Model ID on the user's AI endpoint"
+  },
+  "options_translation_aiKey": {
+    "message": "API 金鑰",
+    "description": "AI provider credential field label"
+  },
+  "options_translation_aiKeyOptional": {
+    "message": "本機服務可留空",
+    "description": "Placeholder for an optional API key"
+  },
+  "options_translation_aiKeyStored": {
+    "message": "留空即可沿用已儲存的金鑰",
+    "description": "Placeholder when the endpoint has a saved API key"
+  },
+  "options_translation_aiRemoveKey": {
+    "message": "移除已儲存的金鑰",
+    "description": "Button that removes the stored API key"
+  },
+  "options_translation_aiKeyRemoved": {
+    "message": "已移除儲存的金鑰。",
+    "description": "Status after removing the saved API key"
+  },
+  "options_translation_aiDisclosure": {
+    "message": "啟用 AI 翻譯後，歌詞和提示詞會傳送至上述端點。API 金鑰儲存在此裝置上，僅傳送至該端點。",
+    "description": "Data disclosure shown before saving AI translation settings"
+  },
+  "options_translation_aiInvalidEndpoint": {
+    "message": "請輸入 Chat Completions 的基底網址或完整端點。請使用 HTTPS，僅 localhost 或 127.0.0.1 可使用 HTTP。網址不得包含認證資訊、查詢參數或片段。",
+    "description": "Invalid custom endpoint URL"
+  },
+  "options_translation_aiModelRequired": {
+    "message": "請輸入端點使用的模型 ID。",
+    "description": "Missing AI model ID"
+  },
+  "options_translation_aiInvalidKey": {
+    "message": "請輸入有效的 API 金鑰，勿包含空格或換行。",
+    "description": "Invalid AI API key"
+  },
+  "options_translation_aiPermissionDenied": {
+    "message": "請在翻譯設定中允許存取 AI 端點。",
+    "description": "AI endpoint host access denied or revoked"
+  },
+  "lyrics_translation_aiLoading": {
+    "message": "正在使用 AI 翻譯歌詞…",
+    "description": "Status shown while AI lyric translation is in progress"
+  },
+  "lyrics_translation_aiAuthentication": {
+    "message": "AI 翻譯遭拒。請在設定中檢查 API 金鑰和模型存取權限。",
+    "description": "HTTP 401 or 403 from the AI endpoint"
+  },
+  "lyrics_translation_aiBilling": {
+    "message": "AI 服務需要付費。請檢查帳戶餘額或 API 金鑰的消費上限。",
+    "description": "HTTP 402 from the configured AI provider"
+  },
+  "lyrics_translation_aiNotFound": {
+    "message": "AI 服務找不到端點或此模型的可用路由。請檢查 API 網址和完整模型 ID。",
+    "description": "HTTP 404 from the configured AI provider"
+  },
+  "lyrics_translation_aiRateLimit": {
+    "message": "已達 AI 端點的請求頻率上限。請稍後再試。",
+    "description": "HTTP 429 from the AI endpoint"
+  },
+  "lyrics_translation_aiTimeout": {
+    "message": "AI 翻譯逾時。可在翻譯設定中調整請求逾時時間。",
+    "description": "AI request timeout"
+  },
+  "lyrics_translation_aiResponse": {
+    "message": "AI 端點傳回無效的譯文。請在設定中檢查所選模型。",
+    "description": "Model response that cannot be mapped to lyric lines"
+  },
+  "lyrics_translation_aiConnection": {
+    "message": "AI 翻譯失敗。請在設定中檢查 API 端點和模型。",
+    "description": "AI network error or unexpected HTTP response"
+  },
+  "options_translation_aiTemperature": {
+    "message": "溫度",
+    "description": "Optional sampling temperature for AI translation"
+  },
+  "options_translation_aiReasoning": {
+    "message": "推理強度",
+    "description": "Optional reasoning effort for AI translation"
+  },
+  "options_translation_aiCompletionTokens": {
+    "message": "生成 Token 數上限",
+    "description": "Optional maximum generation tokens, including reasoning when supported"
+  },
+  "options_translation_aiTimeout": {
+    "message": "請求逾時（秒）",
+    "description": "Time allowed per batch, measured between content updates when streaming"
+  },
+  "options_translation_aiStream": {
+    "message": "串流傳輸",
+    "description": "Switch for live display of AI lyrics translations as they arrive"
+  },
+  "options_translation_aiStreamHint": {
+    "message": "播放時分批顯示譯文。逾時依兩次內容更新的間隔計算。",
+    "description": "Explanation of the streaming translation switch"
+  },
+  "options_translation_aiPrompt": {
+    "message": "翻譯提示詞",
+    "description": "Label for the AI lyrics translation prompt options"
+  },
+  "options_translation_aiPromptOriginal": {
+    "message": "預設",
+    "description": "Default AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptEnhanced": {
+    "message": "細緻",
+    "description": "Detailed AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptCustom": {
+    "message": "自訂",
+    "description": "Option to write your own AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptOriginalHint": {
+    "message": "譯文簡短自然，保留歌詞中的意象、雙關和重複句。",
+    "description": "Explanation of the default translation prompt"
+  },
+  "options_translation_aiPromptEnhancedHint": {
+    "message": "逐行辨識語言，保留語助詞、即興唱詞和和聲。多語混唱時，保留句中已是目標語言的部分。",
+    "description": "Explanation of the detailed translation prompt"
+  },
+  "options_translation_aiPromptHint": {
+    "message": "輸入翻譯需求。擴充功能會自動加入逐行對應的輸出規則。",
+    "description": "Explanation of the custom prompt and fixed line alignment rules"
+  },
+  "options_translation_aiPromptPreview": {
+    "message": "查看提示詞",
+    "description": "Expand to read the selected built-in translation prompt"
+  },
+  "options_translation_aiPromptRequired": {
+    "message": "請輸入自訂提示詞或選擇內建提示詞。",
+    "description": "Shown when the custom translation prompt is empty"
+  },
+  "options_translation_aiParameterDefault": {
+    "message": "服務商預設值",
+    "description": "Placeholder for an optional AI model parameter"
+  },
+  "options_translation_aiInvalidTemperature": {
+    "message": "請輸入 0 到 2 之間的溫度，或留空。",
+    "description": "Invalid AI sampling temperature"
+  },
+  "options_translation_aiInvalidReasoning": {
+    "message": "推理強度僅可使用英文字母、數字、連字號或底線。",
+    "description": "Invalid AI reasoning effort identifier"
+  },
+  "options_translation_aiInvalidCompletionTokens": {
+    "message": "請輸入正整數作為生成 Token 數上限，或留空。",
+    "description": "Invalid AI maximum completion token count"
+  },
+  "options_translation_aiInvalidTimeout": {
+    "message": "請輸入 1 到 $MAX$ 之間的整數秒數，或留空。",
+    "description": "Invalid AI request timeout",
+    "placeholders": {
+      "max": { "content": "$1" }
+    }
+  },
+  "options_translation_aiCache": {
+    "message": "AI 譯文快取",
+    "description": "Heading for local AI translation storage"
+  },
+  "options_translation_aiCacheStats": {
+    "message": "已用 $COUNT$ / $LIMIT$ 批 · 壓縮後 $SIZE$",
+    "description": "Cached AI translation batches and compressed payload size",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "limit": { "content": "$2" },
+      "size": { "content": "$3" }
+    }
+  },
+  "options_translation_aiCacheHint": {
+    "message": "譯文儲存在此瀏覽器中，不會自動到期。快取滿時，新譯文會取代最久未使用的一批。",
+    "description": "AI translation cache retention and eviction policy"
+  },
+  "options_translation_aiCacheStatsFailed": {
+    "message": "無法取得快取用量。",
+    "description": "Shown when the AI translation cache size cannot be read"
+  },
+  "options_translation_aiClearCache": {
+    "message": "清除 AI 譯文快取",
+    "description": "Button that clears AI lyrics translations stored in the current browser"
+  },
+  "options_translation_aiCacheCleared": {
+    "message": "已清除 AI 譯文快取。",
+    "description": "Status shown after clearing AI translation cache"
+  },
+  "options_translation_aiCacheClearFailed": {
+    "message": "無法清除 AI 譯文快取。",
+    "description": "Error shown when clearing the AI translation cache fails"
+  },
+  "lyrics_translation_aiParameters": {
+    "message": "AI 端點拒絕了請求。請在設定中檢查模型和選填參數。",
+    "description": "Error for a bad request from the configured AI endpoint"
+  },
   "options_language_translationLanguage": {
     "message": "翻譯語言",
     "description": "Translation language setting label"

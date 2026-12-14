@@ -1,6 +1,18 @@
+# Better Lyrics with AI translation · Unofficial fork
+
+**[中文使用说明](AI-TRANSLATION.md) · [Download a build](https://github.com/KoellM/better-lyrics/actions/workflows/Build.yml?query=branch%3Aai-translation) · [Install from source](#manual-installation)**
+
+This fork of [Better Lyrics](https://github.com/better-lyrics/better-lyrics) adds optional AI translation on the `ai-translation` branch. The `master` branch tracks upstream. The store and release links below point to the original extension, which does not include this fork’s AI settings.
+
+1. Install a build from the `ai-translation` branch. This fork keeps the upstream extension IDs. Use a separate browser profile if you want to keep both versions installed.
+2. Enable lyrics translation and select a target language in **Language → Translation**. Open **Translation engine** and enter an OpenAI-compatible Chat Completions endpoint, model ID and API key if required.
+3. Choose **Default**, **Detailed** or **Custom**. Enable streaming if your provider supports it, then select **Save and use AI** and allow access to the provider.
+
+The built-in translator stays active until you choose AI. Your AI provider receives the lines that need translation, your instructions and any API key you supply. The provider may charge for requests. The extension stores the key and up to 10,000 compressed batches of translations in this browser profile, outside browser sync. You can clear the AI cache separately. [Translation privacy details](PRIVACY.md#23-optional-lyrics-translation)
+
 ![Banner](https://res.cloudinary.com/boidu/image/upload/t_banner/v1759536833/bl/banner.png)
 
-# Better Lyrics
+## Better Lyrics
 
 Better Lyrics upgrades your YouTube Music™ experience by providing beautiful time-synced lyrics for your favorite songs.
 
@@ -164,35 +176,43 @@ Browse and install community-created themes directly from the extension. Access 
 
 | Permission                          | Reason                                                                                                                                                          | Data Usage                                                                       |
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| **Access to `music.youtube.com`**   | Required to inject the lyrics UI into YouTube Music™ pages.                                                                                                     | No data is read or sent from any other site.                                     |
-| **Storage**                         | Saves your settings, installed themes, identity key, and the local lyrics cache.                                                                                | All stored locally in your browser; settings are synced across devices via your browser's built-in sync. |
+| **Access to `music.youtube.com`**   | Injects the lyrics UI into YouTube Music™ pages. | Reads the current song to find lyrics. |
+| **AI provider access** (optional) | Requested for the host you choose when you save AI settings. | Sends translation requests and your API key, if supplied, to the configured endpoint. |
+| **Storage** | Saves settings, themes, identity keys and lyrics. | Browser sync excludes AI settings, API keys and cached AI translations. |
 | **Alarms**                          | Schedules background tasks such as periodic theme update checks and cache cleanup.                                                                              | Does not collect or transmit any data.                                           |
 | **Downloads** (optional)            | [Required when exporting themes or your identity key as a file.](https://github.com/better-lyrics/better-lyrics/blob/HEAD/src/options/editor/features/import.ts) | Only used at the moment you click an export button. Browser download history is not read or modified. |
 
-Better Lyrics **does not** collect any personal data or track your browsing activity. The extension is open-source and thoroughly reviewed by the community to ensure that your privacy is protected.
+See the [privacy policy](PRIVACY.md) for the information shared with lyrics and translation providers.
 
 ## Manual Installation
 
-The simplest path is to grab a pre-built ZIP from the [releases page](https://github.com/better-lyrics/better-lyrics/releases). It contains both Chrome and Firefox builds, ready to load. If you'd rather build from source, clone the repo and run `npm install && npm run build`. The build outputs are written to `dist/chrome/` and `dist/firefox/`.
+For this fork, sign in to GitHub, open a successful [AI translation build](https://github.com/KoellM/better-lyrics/actions/workflows/Build.yml?query=branch%3Aai-translation) and download the artifact for your browser. Alternatively, use Node.js 22.12 or later to build from source.
 
-### Chrome
+```sh
+git clone --branch ai-translation https://github.com/KoellM/better-lyrics.git
+cd better-lyrics
+npm install
+npm run build
+```
 
-1. Download a release ZIP and unzip it (or build from source, see above).
-2. Open Google Chrome™ and go to `chrome://extensions`.
+### Chrome and Edge
+
+1. Extract the Chrome or Edge artifact ZIP, or build from source.
+2. Open `chrome://extensions` or `edge://extensions`.
 3. Enable "Developer mode" with the toggle in the top-right corner.
-4. Click "Load unpacked" and select the unzipped folder (or `dist/chrome/` if building from source).
+4. Click "Load unpacked" and select the extracted folder containing `manifest.json`, or `dist/chrome/` or `dist/edge/` for a local build.
 5. Better Lyrics should now be installed and ready to use!
 
 ### Firefox
 
-1. Download a release ZIP and unzip it (or build from source, see above).
+1. Extract the Firefox artifact ZIP, or build from source.
 2. Open Firefox and go to `about:debugging#/runtime/this-firefox`.
 3. Click "Load Temporary Add-on" and select the `manifest.json` inside the unzipped folder (or `dist/firefox/manifest.json` if building from source).
 4. Better Lyrics should now be installed and ready to use!
 
 > [!NOTE]
 >
-> Firefox unloads temporary add-ons when the browser is closed. For a permanent install, use the [signed Firefox Add-on listing](https://addons.mozilla.org/en-US/firefox/addon/better-lyrics/).
+> Firefox unloads temporary add-ons when the browser is closed. The signed Firefox store version is the upstream extension.
 
 ### Safari (community port)
 
@@ -232,6 +252,8 @@ Press F on your keyboard (with the window in focus) or hover over the player bar
 
 Enable the "Translations" option in extension settings and select your desired language from the dropdown.
 
+This fork also supports [AI translation and upstream updates](AI-TRANSLATION.md). Open **Language → Translation → Translation engine** to configure an OpenAI-compatible Chat Completions endpoint.
+
 ### Can I contribute to Better Lyrics?
 
 Yes you can! Please follow the contributing guidelines below.
@@ -254,7 +276,7 @@ Other providers (BiniLyrics, Spicy Lyrics, etc.) have their own external catalog
 
 ### How do I report a bug?
 
-[Open an issue here](https://github.com/better-lyrics/better-lyrics/issues/new/choose) with as much detail as possible. Alternatively, join our [Discord community](https://discord.gg/UsHE3d5fWF) and report it under `#bug-reports`.
+The AI translation feature is maintained separately in this fork. Only [report issues upstream](https://github.com/better-lyrics/better-lyrics/issues/new/choose) if you can reproduce them with the official extension. Remove API keys and private endpoint details from reports.
 
 ### I don't like the new update. Can I revert to an old version?
 

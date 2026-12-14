@@ -383,6 +383,266 @@
     "message": "Translate song lyrics",
     "description": "Translate song lyrics setting label"
   },
+  "options_translation_engine": {
+    "message": "Tarjima tizimi",
+    "description": "Translation engine setting label"
+  },
+  "options_translation_engineBuiltin": {
+    "message": "Ichki tarjimon",
+    "description": "Default translation engine"
+  },
+  "options_translation_current": {
+    "message": "Joriy tizim",
+    "description": "Selected translation engine"
+  },
+  "options_translation_useBuiltin": {
+    "message": "Ichki tarjimondan foydalanish",
+    "description": "Switch back to the default translation engine"
+  },
+  "options_translation_disabledHint": {
+    "message": "Qo‘shiq matni tarjimasi o‘chiq. Uni kengaytmaning til sozlamalarida yoqing.",
+    "description": "Reminder for the separate lyrics translation switch"
+  },
+  "options_translation_advanced": {
+    "message": "Qo‘shimcha sozlamalar",
+    "description": "Disclosure for optional generation settings"
+  },
+  "options_translation_aiModelHint": {
+    "message": "Provayder bergan model ID sini kiriting",
+    "description": "Model identifier hint"
+  },
+  "options_translation_unsaved": {
+    "message": "Saqlanmagan o‘zgarishlar",
+    "description": "Translation form has unsaved edits"
+  },
+  "options_translation_saving": {
+    "message": "Saqlanmoqda…",
+    "description": "Translation settings save in progress"
+  },
+  "options_translation_savedNeedsAccess": {
+    "message": "Sozlamalar saqlandi. Tarjimani boshlash uchun qayta saqlang va serverga ulanishga ruxsat bering.",
+    "description": "Saved credentials with pending host permission"
+  },
+  "options_translation_stale": {
+    "message": "Sozlamalar boshqa varaqda o‘zgardi. Qayta saqlashdan oldin sahifani yangilang.",
+    "description": "Concurrent settings update"
+  },
+  "options_translation_engineAi": {
+    "message": "AI (OpenAI bilan mos)",
+    "description": "Custom AI translation engine name"
+  },
+  "options_translation_engineSave": {
+    "message": "Saqlash va AI dan foydalanish",
+    "description": "Button that saves the selected translation engine"
+  },
+  "options_translation_engineApplied": {
+    "message": "Tarjima sozlamalari saqlandi.",
+    "description": "Status after saving the translation engine"
+  },
+  "options_translation_engineSaveFailed": {
+    "message": "Tarjima tizimi sozlamalarini yuklab yoki qo‘llab bo‘lmadi.",
+    "description": "Translation settings storage error"
+  },
+  "options_translation_aiEndpoint": {
+    "message": "API asosiy URL manzili yoki to‘liq manzili",
+    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+  },
+  "options_translation_aiModel": {
+    "message": "Model ID si",
+    "description": "Model ID on the user's AI endpoint"
+  },
+  "options_translation_aiKey": {
+    "message": "API kaliti",
+    "description": "AI provider credential field label"
+  },
+  "options_translation_aiKeyOptional": {
+    "message": "Mahalliy xizmatlar uchun ixtiyoriy",
+    "description": "Placeholder for an optional API key"
+  },
+  "options_translation_aiKeyStored": {
+    "message": "Saqlangan kalitni ishlatish uchun bo‘sh qoldiring",
+    "description": "Placeholder when the endpoint has a saved API key"
+  },
+  "options_translation_aiRemoveKey": {
+    "message": "Saqlangan kalitni o‘chirish",
+    "description": "Button that removes the stored API key"
+  },
+  "options_translation_aiKeyRemoved": {
+    "message": "Saqlangan kalit o‘chirildi.",
+    "description": "Status after removing the saved API key"
+  },
+  "options_translation_aiDisclosure": {
+    "message": "AI tarjimasi yoqilsa, qo‘shiq matni va ko‘rsatmalaringiz yuqoridagi manzilga yuboriladi. API kaliti shu qurilmada saqlanadi va faqat shu manzilga yuboriladi.",
+    "description": "Data disclosure shown before saving AI translation settings"
+  },
+  "options_translation_aiInvalidEndpoint": {
+    "message": "Chat Completions uchun asosiy URL yoki to‘liq manzilni kiriting. HTTPS dan foydalaning. HTTP faqat localhost yoki 127.0.0.1 uchun mumkin. Kirish ma’lumotlari, so‘rov parametrlari va URL fragmentlarini kiritmang.",
+    "description": "Invalid custom endpoint URL"
+  },
+  "options_translation_aiModelRequired": {
+    "message": "Server ishlatadigan model ID sini kiriting.",
+    "description": "Missing AI model ID"
+  },
+  "options_translation_aiInvalidKey": {
+    "message": "Bo‘sh joy va yangi satr belgilarisiz haqiqiy API kalitini kiriting.",
+    "description": "Invalid AI API key"
+  },
+  "options_translation_aiPermissionDenied": {
+    "message": "Tarjima sozlamalarida AI serveriga ulanishga ruxsat bering.",
+    "description": "AI endpoint host access denied or revoked"
+  },
+  "lyrics_translation_aiLoading": {
+    "message": "AI qo‘shiq matnini tarjima qilmoqda…",
+    "description": "Status shown while AI lyric translation is in progress"
+  },
+  "lyrics_translation_aiAuthentication": {
+    "message": "AI tarjimasi rad etildi. Sozlamalarda API kaliti va modeldan foydalanish huquqini tekshiring.",
+    "description": "HTTP 401 or 403 from the AI endpoint"
+  },
+  "lyrics_translation_aiBilling": {
+    "message": "AI provayderi to‘lov talab qilmoqda. Balans yoki API kalitining xarajat limitini tekshiring.",
+    "description": "HTTP 402 from the configured AI provider"
+  },
+  "lyrics_translation_aiNotFound": {
+    "message": "Server manzili yoki modelga yo‘l topilmadi. API manzili va to‘liq model ID sini tekshiring.",
+    "description": "HTTP 404 from the configured AI provider"
+  },
+  "lyrics_translation_aiRateLimit": {
+    "message": "AI so‘rovlari limitiga yetildi. Keyinroq qayta urining.",
+    "description": "HTTP 429 from the AI endpoint"
+  },
+  "lyrics_translation_aiTimeout": {
+    "message": "AI tarjimasini kutish vaqti tugadi. Uni tarjima sozlamalarida o‘zgartirishingiz mumkin.",
+    "description": "AI request timeout"
+  },
+  "lyrics_translation_aiResponse": {
+    "message": "AI noto‘g‘ri tarjima qaytardi. Sozlamalarda tanlangan modelni tekshiring.",
+    "description": "Model response that cannot be mapped to lyric lines"
+  },
+  "lyrics_translation_aiConnection": {
+    "message": "AI tarjimasi bajarilmadi. Sozlamalarda API manzili va modelni tekshiring.",
+    "description": "AI network error or unexpected HTTP response"
+  },
+  "options_translation_aiTemperature": {
+    "message": "Harorat",
+    "description": "Optional sampling temperature for AI translation"
+  },
+  "options_translation_aiReasoning": {
+    "message": "Fikrlash darajasi",
+    "description": "Optional reasoning effort for AI translation"
+  },
+  "options_translation_aiCompletionTokens": {
+    "message": "Maksimal chiqish tokenlari",
+    "description": "Optional maximum generation tokens, including reasoning when supported"
+  },
+  "options_translation_aiTimeout": {
+    "message": "So‘rovni kutish vaqti (soniya)",
+    "description": "Time allowed per batch, measured between content updates when streaming"
+  },
+  "options_translation_aiStream": {
+    "message": "Oqimli uzatish",
+    "description": "Switch for live display of AI lyrics translations as they arrive"
+  },
+  "options_translation_aiStreamHint": {
+    "message": "Ijro paytida tarjimani kichik qismlarda ko‘rsatadi. Kutish vaqti yangilanishlar orasida hisoblanadi.",
+    "description": "Explanation of the streaming translation switch"
+  },
+  "options_translation_aiPrompt": {
+    "message": "Tarjima ko‘rsatmasi",
+    "description": "Label for the AI lyrics translation prompt options"
+  },
+  "options_translation_aiPromptOriginal": {
+    "message": "Standart",
+    "description": "Default AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptEnhanced": {
+    "message": "Batafsil",
+    "description": "Detailed AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptCustom": {
+    "message": "Maxsus",
+    "description": "Option to write your own AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptOriginalHint": {
+    "message": "Obrazlar, so‘z o‘yinlari va takrorlarni saqlab, satrlarni qisqa va tabiiy tarjima qiladi.",
+    "description": "Explanation of the default translation prompt"
+  },
+  "options_translation_aiPromptEnhancedHint": {
+    "message": "Har bir satr tilini aniqlaydi, undovlar, improvizatsiya va fon vokalini saqlaydi. Aralash tilli satrlarda tarjima tilidagi qismlarni o‘zgartirmaydi.",
+    "description": "Explanation of the detailed translation prompt"
+  },
+  "options_translation_aiPromptHint": {
+    "message": "Ko‘rsatmalaringizni yozing. Kengaytma tarjimani satrlarga moslash qoidalarini qo‘shadi.",
+    "description": "Explanation of the custom prompt and fixed line alignment rules"
+  },
+  "options_translation_aiPromptPreview": {
+    "message": "Ko‘rsatmani ko‘rish",
+    "description": "Expand to read the selected built-in translation prompt"
+  },
+  "options_translation_aiPromptRequired": {
+    "message": "Ko‘rsatma yozing yoki tayyor variantni tanlang.",
+    "description": "Shown when the custom translation prompt is empty"
+  },
+  "options_translation_aiParameterDefault": {
+    "message": "Provayderning standart qiymati",
+    "description": "Placeholder for an optional AI model parameter"
+  },
+  "options_translation_aiInvalidTemperature": {
+    "message": "Harorat uchun 0 dan 2 gacha qiymat kiriting yoki bo‘sh qoldiring.",
+    "description": "Invalid AI sampling temperature"
+  },
+  "options_translation_aiInvalidReasoning": {
+    "message": "Fikrlash darajasi uchun harf, raqam, chiziqcha yoki pastki chiziq ishlating.",
+    "description": "Invalid AI reasoning effort identifier"
+  },
+  "options_translation_aiInvalidCompletionTokens": {
+    "message": "Tokenlar limiti uchun musbat butun son kiriting yoki bo‘sh qoldiring.",
+    "description": "Invalid AI maximum completion token count"
+  },
+  "options_translation_aiInvalidTimeout": {
+    "message": "1 dan $MAX$ gacha butun soniya kiriting yoki bo‘sh qoldiring.",
+    "description": "Invalid AI request timeout",
+    "placeholders": {
+      "max": { "content": "$1" }
+    }
+  },
+  "options_translation_aiCache": {
+    "message": "AI tarjimalari keshi",
+    "description": "Heading for local AI translation storage"
+  },
+  "options_translation_aiCacheStats": {
+    "message": "$COUNT$ / $LIMIT$ ta to‘plam · Siqilgan hajm $SIZE$",
+    "description": "Cached AI translation batches and compressed payload size",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "limit": { "content": "$2" },
+      "size": { "content": "$3" }
+    }
+  },
+  "options_translation_aiCacheHint": {
+    "message": "Tarjimalar shu brauzerda muddatsiz saqlanadi. Kesh to‘lsa, yangi to‘plam eng uzoq vaqt ishlatilmagan to‘plam o‘rnini egallaydi.",
+    "description": "AI translation cache retention and eviction policy"
+  },
+  "options_translation_aiCacheStatsFailed": {
+    "message": "Kesh hajmini aniqlab bo‘lmadi.",
+    "description": "Shown when the AI translation cache size cannot be read"
+  },
+  "options_translation_aiClearCache": {
+    "message": "AI tarjimalari keshini tozalash",
+    "description": "Button that clears AI lyrics translations stored in the current browser"
+  },
+  "options_translation_aiCacheCleared": {
+    "message": "AI tarjimalari keshi tozalandi.",
+    "description": "Status shown after clearing AI translation cache"
+  },
+  "options_translation_aiCacheClearFailed": {
+    "message": "AI tarjimalari keshini tozalab bo‘lmadi.",
+    "description": "Error shown when clearing the AI translation cache fails"
+  },
+  "lyrics_translation_aiParameters": {
+    "message": "AI so‘rovni rad etdi. Sozlamalarda model va ixtiyoriy parametrlarni tekshiring.",
+    "description": "Error for a bad request from the configured AI endpoint"
+  },
   "options_language_translationLanguage": {
     "message": "Translation language",
     "description": "Translation language setting label"

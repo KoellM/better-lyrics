@@ -31,7 +31,7 @@ interface KaraokeStageLyrics {
 export interface KaraokeStage {
   build(input: KaraokeStageLyrics): void;
   setLanguage(language: string | null | undefined): void;
-  applyDecorations(decorations: LyricDecorations, retick: () => void): void;
+  applyDecorations(decorations: LyricDecorations): void;
   tick(timeS: number, options: TickOptions): void;
   retick(read: Parameters<LyricsRenderer["retickFromPlaybackClock"]>[0]): void;
   relayout(): void;
@@ -80,9 +80,8 @@ export function createKaraokeStage(options: KaraokeStageOptions): KaraokeStage {
       renderer.setLanguage(language);
     },
 
-    applyDecorations(decorations: LyricDecorations, retick: () => void): void {
+    applyDecorations(decorations: LyricDecorations): void {
       applyLyricDecorations(renderer, decorations);
-      renderer.scheduleLyricPositionUpdate(options.isVisible, retick);
     },
 
     tick(timeS: number, tickOptions: TickOptions): void {

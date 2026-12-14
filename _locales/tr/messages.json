@@ -383,6 +383,266 @@
     "message": "Şarkı sözlerini çevir",
     "description": "Translate song lyrics setting label"
   },
+  "options_translation_engine": {
+    "message": "Çeviri motoru",
+    "description": "Translation engine setting label"
+  },
+  "options_translation_engineBuiltin": {
+    "message": "Yerleşik çeviri",
+    "description": "Default translation engine"
+  },
+  "options_translation_current": {
+    "message": "Etkin motor",
+    "description": "Selected translation engine"
+  },
+  "options_translation_useBuiltin": {
+    "message": "Yerleşik çeviriyi kullan",
+    "description": "Switch back to the default translation engine"
+  },
+  "options_translation_disabledHint": {
+    "message": "Şarkı sözü çevirisi kapalı. Uzantının dil ayarlarından açabilirsiniz.",
+    "description": "Reminder for the separate lyrics translation switch"
+  },
+  "options_translation_advanced": {
+    "message": "Gelişmiş ayarlar",
+    "description": "Disclosure for optional generation settings"
+  },
+  "options_translation_aiModelHint": {
+    "message": "Sağlayıcının model kimliğini girin",
+    "description": "Model identifier hint"
+  },
+  "options_translation_unsaved": {
+    "message": "Kaydedilmemiş değişiklikler",
+    "description": "Translation form has unsaved edits"
+  },
+  "options_translation_saving": {
+    "message": "Kaydediliyor…",
+    "description": "Translation settings save in progress"
+  },
+  "options_translation_savedNeedsAccess": {
+    "message": "Ayarlar kaydedildi. Çeviriye başlamak için tekrar kaydedip uç noktaya erişim izni verin.",
+    "description": "Saved credentials with pending host permission"
+  },
+  "options_translation_stale": {
+    "message": "Ayarlar başka bir sekmede değişti. Tekrar kaydetmeden önce sayfayı yenileyin.",
+    "description": "Concurrent settings update"
+  },
+  "options_translation_engineAi": {
+    "message": "Yapay zekâ (OpenAI uyumlu)",
+    "description": "Custom AI translation engine name"
+  },
+  "options_translation_engineSave": {
+    "message": "Kaydet ve yapay zekâyı kullan",
+    "description": "Button that saves the selected translation engine"
+  },
+  "options_translation_engineApplied": {
+    "message": "Çeviri ayarları kaydedildi.",
+    "description": "Status after saving the translation engine"
+  },
+  "options_translation_engineSaveFailed": {
+    "message": "Çeviri motoru ayarları yüklenemedi veya uygulanamadı.",
+    "description": "Translation settings storage error"
+  },
+  "options_translation_aiEndpoint": {
+    "message": "API temel URL’si veya uç noktası",
+    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+  },
+  "options_translation_aiModel": {
+    "message": "Model kimliği",
+    "description": "Model ID on the user's AI endpoint"
+  },
+  "options_translation_aiKey": {
+    "message": "API anahtarı",
+    "description": "AI provider credential field label"
+  },
+  "options_translation_aiKeyOptional": {
+    "message": "Yerel hizmetler için isteğe bağlı",
+    "description": "Placeholder for an optional API key"
+  },
+  "options_translation_aiKeyStored": {
+    "message": "Kayıtlı anahtarı kullanmak için boş bırakın",
+    "description": "Placeholder when the endpoint has a saved API key"
+  },
+  "options_translation_aiRemoveKey": {
+    "message": "Kayıtlı anahtarı kaldır",
+    "description": "Button that removes the stored API key"
+  },
+  "options_translation_aiKeyRemoved": {
+    "message": "Kayıtlı anahtar kaldırıldı.",
+    "description": "Status after removing the saved API key"
+  },
+  "options_translation_aiDisclosure": {
+    "message": "Yapay zekâ çevirisi şarkı sözlerini ve talimatlarınızı yukarıdaki uç noktaya gönderir. API anahtarı bu cihazda saklanır ve yalnızca o uç noktaya gönderilir.",
+    "description": "Data disclosure shown before saving AI translation settings"
+  },
+  "options_translation_aiInvalidEndpoint": {
+    "message": "Chat Completions için temel URL’yi veya tam uç nokta adresini girin. HTTPS kullanın. HTTP yalnızca localhost veya 127.0.0.1 için geçerlidir. Kimlik bilgilerini, sorgu parametrelerini ve URL parçalarını eklemeyin.",
+    "description": "Invalid custom endpoint URL"
+  },
+  "options_translation_aiModelRequired": {
+    "message": "Uç noktanın kullandığı model kimliğini girin.",
+    "description": "Missing AI model ID"
+  },
+  "options_translation_aiInvalidKey": {
+    "message": "Boşluk veya satır sonu içermeyen geçerli bir API anahtarı girin.",
+    "description": "Invalid AI API key"
+  },
+  "options_translation_aiPermissionDenied": {
+    "message": "Çeviri ayarlarında yapay zekâ uç noktasına erişim izni verin.",
+    "description": "AI endpoint host access denied or revoked"
+  },
+  "lyrics_translation_aiLoading": {
+    "message": "Şarkı sözleri yapay zekâyla çevriliyor…",
+    "description": "Status shown while AI lyric translation is in progress"
+  },
+  "lyrics_translation_aiAuthentication": {
+    "message": "Çeviri reddedildi. Ayarlardan API anahtarını ve model erişimini kontrol edin.",
+    "description": "HTTP 401 or 403 from the AI endpoint"
+  },
+  "lyrics_translation_aiBilling": {
+    "message": "Yapay zekâ sağlayıcısı ödeme istiyor. Bakiyenizi veya API anahtarının harcama sınırını kontrol edin.",
+    "description": "HTTP 402 from the configured AI provider"
+  },
+  "lyrics_translation_aiNotFound": {
+    "message": "Uç nokta veya model yolu bulunamadı. API adresini ve model kimliğinin tamamını kontrol edin.",
+    "description": "HTTP 404 from the configured AI provider"
+  },
+  "lyrics_translation_aiRateLimit": {
+    "message": "İstek sınırına ulaşıldı. Daha sonra tekrar deneyin.",
+    "description": "HTTP 429 from the AI endpoint"
+  },
+  "lyrics_translation_aiTimeout": {
+    "message": "Çeviri zaman aşımına uğradı. Süreyi çeviri ayarlarından değiştirebilirsiniz.",
+    "description": "AI request timeout"
+  },
+  "lyrics_translation_aiResponse": {
+    "message": "Yapay zekâ geçersiz çeviri döndürdü. Ayarlardan seçili modeli kontrol edin.",
+    "description": "Model response that cannot be mapped to lyric lines"
+  },
+  "lyrics_translation_aiConnection": {
+    "message": "Yapay zekâ çevirisi başarısız. Ayarlardan API uç noktasını ve modeli kontrol edin.",
+    "description": "AI network error or unexpected HTTP response"
+  },
+  "options_translation_aiTemperature": {
+    "message": "Sıcaklık",
+    "description": "Optional sampling temperature for AI translation"
+  },
+  "options_translation_aiReasoning": {
+    "message": "Akıl yürütme düzeyi",
+    "description": "Optional reasoning effort for AI translation"
+  },
+  "options_translation_aiCompletionTokens": {
+    "message": "En fazla çıktı tokeni",
+    "description": "Optional maximum generation tokens, including reasoning when supported"
+  },
+  "options_translation_aiTimeout": {
+    "message": "İstek zaman aşımı (sn)",
+    "description": "Time allowed per batch, measured between content updates when streaming"
+  },
+  "options_translation_aiStream": {
+    "message": "Akış",
+    "description": "Switch for live display of AI lyrics translations as they arrive"
+  },
+  "options_translation_aiStreamHint": {
+    "message": "Çalma sırasında çeviriyi küçük gruplar hâlinde gösterir. Zaman aşımı güncellemeler arasındaki süre için geçerlidir.",
+    "description": "Explanation of the streaming translation switch"
+  },
+  "options_translation_aiPrompt": {
+    "message": "Çeviri istemi",
+    "description": "Label for the AI lyrics translation prompt options"
+  },
+  "options_translation_aiPromptOriginal": {
+    "message": "Varsayılan",
+    "description": "Default AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptEnhanced": {
+    "message": "Ayrıntılı",
+    "description": "Detailed AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptCustom": {
+    "message": "Özel",
+    "description": "Option to write your own AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptOriginalHint": {
+    "message": "Dizeleri kısa ve doğal tutar, imgeleri, kelime oyunlarını ve tekrarları korur.",
+    "description": "Explanation of the default translation prompt"
+  },
+  "options_translation_aiPromptEnhancedHint": {
+    "message": "Her dizenin dilini belirler, ünlemleri, doğaçlamaları ve geri vokalleri korur. Çok dilli dizelerde hedef dildeki kısımları değiştirmez.",
+    "description": "Explanation of the detailed translation prompt"
+  },
+  "options_translation_aiPromptHint": {
+    "message": "Talimatlarınızı yazın. Uzantı çeviriyi dizelerle eşleştirmek için kurallar ekler.",
+    "description": "Explanation of the custom prompt and fixed line alignment rules"
+  },
+  "options_translation_aiPromptPreview": {
+    "message": "İstemi göster",
+    "description": "Expand to read the selected built-in translation prompt"
+  },
+  "options_translation_aiPromptRequired": {
+    "message": "Özel bir istem girin veya yerleşik bir istem seçin.",
+    "description": "Shown when the custom translation prompt is empty"
+  },
+  "options_translation_aiParameterDefault": {
+    "message": "Sağlayıcının varsayılanı",
+    "description": "Placeholder for an optional AI model parameter"
+  },
+  "options_translation_aiInvalidTemperature": {
+    "message": "0 ile 2 arasında bir sıcaklık girin veya boş bırakın.",
+    "description": "Invalid AI sampling temperature"
+  },
+  "options_translation_aiInvalidReasoning": {
+    "message": "Akıl yürütme düzeyi için harf, rakam, kısa çizgi veya alt çizgi kullanın.",
+    "description": "Invalid AI reasoning effort identifier"
+  },
+  "options_translation_aiInvalidCompletionTokens": {
+    "message": "Token sınırı için pozitif tam sayı girin veya boş bırakın.",
+    "description": "Invalid AI maximum completion token count"
+  },
+  "options_translation_aiInvalidTimeout": {
+    "message": "Saniye olarak 1 ile $MAX$ arasında tam sayı girin veya boş bırakın.",
+    "description": "Invalid AI request timeout",
+    "placeholders": {
+      "max": { "content": "$1" }
+    }
+  },
+  "options_translation_aiCache": {
+    "message": "Yapay zekâ çeviri önbelleği",
+    "description": "Heading for local AI translation storage"
+  },
+  "options_translation_aiCacheStats": {
+    "message": "$COUNT$ / $LIMIT$ grup · Sıkıştırılmış boyut $SIZE$",
+    "description": "Cached AI translation batches and compressed payload size",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "limit": { "content": "$2" },
+      "size": { "content": "$3" }
+    }
+  },
+  "options_translation_aiCacheHint": {
+    "message": "Çeviriler bu tarayıcıda süresiz saklanır. Önbellek dolduğunda yeni grup en uzun süredir kullanılmayan grubun yerini alır.",
+    "description": "AI translation cache retention and eviction policy"
+  },
+  "options_translation_aiCacheStatsFailed": {
+    "message": "Önbellek kullanımı alınamadı.",
+    "description": "Shown when the AI translation cache size cannot be read"
+  },
+  "options_translation_aiClearCache": {
+    "message": "Çeviri önbelleğini temizle",
+    "description": "Button that clears AI lyrics translations stored in the current browser"
+  },
+  "options_translation_aiCacheCleared": {
+    "message": "Yapay zekâ çeviri önbelleği temizlendi.",
+    "description": "Status shown after clearing AI translation cache"
+  },
+  "options_translation_aiCacheClearFailed": {
+    "message": "Yapay zekâ çeviri önbelleği temizlenemedi.",
+    "description": "Error shown when clearing the AI translation cache fails"
+  },
+  "lyrics_translation_aiParameters": {
+    "message": "Yapay zekâ isteği reddetti. Ayarlardan modeli ve isteğe bağlı parametreleri kontrol edin.",
+    "description": "Error for a bad request from the configured AI endpoint"
+  },
   "options_language_translationLanguage": {
     "message": "Çevirilecek dil",
     "description": "Translation language setting label"

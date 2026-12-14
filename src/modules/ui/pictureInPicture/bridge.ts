@@ -8,6 +8,7 @@ const PIP_INIT_EVENT = "blyrics-pip-init" as const;
 const PIP_SIGNAL_EVENT = "blyrics-pip-signal" as const;
 const PIP_METADATA_EVENT = "blyrics-pip-metadata" as const;
 const PIP_LYRICS_EVENT = "blyrics-pip-lyrics" as const;
+const PIP_DECORATIONS_EVENT = "blyrics-pip-decorations" as const;
 const PIP_LYRICS_SYNCED_EVENT = "blyrics-pip-lyrics-synced" as const;
 
 export interface PictureInPictureInitPayload {
@@ -45,6 +46,7 @@ interface PictureInPictureMetadataPayload {
  * Everything the floating window needs to build and animate its own lyrics.
  */
 export interface PictureInPictureLyricsPayload {
+  readonly injectionId: number;
   /**
    * Null when there are no lyrics to show, which is the loader case.
    */
@@ -59,8 +61,7 @@ export interface PictureInPictureLyricsPayload {
   readonly providerKey: string | null;
   /**
    * The translated and romanized text the isolated world injected into the side panel, per line
-   * index. It rides on the payload rather than arriving as its own message because the window
-   * rebuilds whenever the theme demands it, and the decorations have to survive that.
+   * index. This snapshot and subsequent decoration updates are kept for theme rebuilds.
    */
   readonly decorations: LyricDecorations;
   readonly globalLyricOffset: number;
@@ -74,6 +75,11 @@ export interface PictureInPictureLyricsPayload {
    * to the first line and back on every provider switch and audio to video swap.
    */
   readonly suppressZeroTimeUntil: number;
+}
+
+interface PictureInPictureDecorationsPayload {
+  readonly injectionId: number;
+  readonly decorations: LyricDecorations;
 }
 
 export interface PictureInPictureLyricsSynced {
@@ -118,6 +124,11 @@ export const onMetadata = (handler: (payload: PictureInPictureMetadataPayload) =
 export const sendLyrics = (payload: PictureInPictureLyricsPayload): void => send(PIP_LYRICS_EVENT, payload);
 export const onLyrics = (handler: (payload: PictureInPictureLyricsPayload) => void): (() => void) =>
   subscribe(PIP_LYRICS_EVENT, handler);
+
+export const sendDecorations = (payload: PictureInPictureDecorationsPayload): void =>
+  send(PIP_DECORATIONS_EVENT, payload);
+export const onDecorations = (handler: (payload: PictureInPictureDecorationsPayload) => void): (() => void) =>
+  subscribe(PIP_DECORATIONS_EVENT, handler);
 
 export const sendLyricsSynced = (payload: PictureInPictureLyricsSynced): void => send(PIP_LYRICS_SYNCED_EVENT, payload);
 export const onLyricsSynced = (handler: (payload: PictureInPictureLyricsSynced) => void): (() => void) =>

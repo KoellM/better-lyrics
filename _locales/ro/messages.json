@@ -383,6 +383,266 @@
     "message": "Tradu versurile melodiilor",
     "description": "Translate song lyrics setting label"
   },
+  "options_translation_engine": {
+    "message": "Motor de traducere",
+    "description": "Translation engine setting label"
+  },
+  "options_translation_engineBuiltin": {
+    "message": "Traducere integrată",
+    "description": "Default translation engine"
+  },
+  "options_translation_current": {
+    "message": "Motor activ",
+    "description": "Selected translation engine"
+  },
+  "options_translation_useBuiltin": {
+    "message": "Folosește traducerea integrată",
+    "description": "Switch back to the default translation engine"
+  },
+  "options_translation_disabledHint": {
+    "message": "Traducerea versurilor este dezactivată. Activeaz-o din setările de limbă ale extensiei.",
+    "description": "Reminder for the separate lyrics translation switch"
+  },
+  "options_translation_advanced": {
+    "message": "Setări avansate",
+    "description": "Disclosure for optional generation settings"
+  },
+  "options_translation_aiModelHint": {
+    "message": "Introdu ID-ul modelului de la furnizor",
+    "description": "Model identifier hint"
+  },
+  "options_translation_unsaved": {
+    "message": "Modificări nesalvate",
+    "description": "Translation form has unsaved edits"
+  },
+  "options_translation_saving": {
+    "message": "Se salvează…",
+    "description": "Translation settings save in progress"
+  },
+  "options_translation_savedNeedsAccess": {
+    "message": "Setări salvate. Salvează din nou și permite accesul la server pentru a începe traducerea.",
+    "description": "Saved credentials with pending host permission"
+  },
+  "options_translation_stale": {
+    "message": "Setările s-au schimbat în altă filă. Reîncarcă pagina înainte să salvezi din nou.",
+    "description": "Concurrent settings update"
+  },
+  "options_translation_engineAi": {
+    "message": "IA (compatibilă cu OpenAI)",
+    "description": "Custom AI translation engine name"
+  },
+  "options_translation_engineSave": {
+    "message": "Salvează și folosește IA",
+    "description": "Button that saves the selected translation engine"
+  },
+  "options_translation_engineApplied": {
+    "message": "Setările de traducere au fost salvate.",
+    "description": "Status after saving the translation engine"
+  },
+  "options_translation_engineSaveFailed": {
+    "message": "Nu s-au putut încărca sau aplica setările motorului de traducere.",
+    "description": "Translation settings storage error"
+  },
+  "options_translation_aiEndpoint": {
+    "message": "URL de bază sau endpoint API",
+    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+  },
+  "options_translation_aiModel": {
+    "message": "ID model",
+    "description": "Model ID on the user's AI endpoint"
+  },
+  "options_translation_aiKey": {
+    "message": "Cheie API",
+    "description": "AI provider credential field label"
+  },
+  "options_translation_aiKeyOptional": {
+    "message": "Opțională pentru servicii locale",
+    "description": "Placeholder for an optional API key"
+  },
+  "options_translation_aiKeyStored": {
+    "message": "Lasă necompletat pentru a folosi cheia salvată",
+    "description": "Placeholder when the endpoint has a saved API key"
+  },
+  "options_translation_aiRemoveKey": {
+    "message": "Șterge cheia salvată",
+    "description": "Button that removes the stored API key"
+  },
+  "options_translation_aiKeyRemoved": {
+    "message": "Cheia salvată a fost ștearsă.",
+    "description": "Status after removing the saved API key"
+  },
+  "options_translation_aiDisclosure": {
+    "message": "Traducerea cu IA trimite versurile și instrucțiunile tale la adresa de mai sus. Cheia API se păstrează pe acest dispozitiv și se trimite doar la acea adresă.",
+    "description": "Data disclosure shown before saving AI translation settings"
+  },
+  "options_translation_aiInvalidEndpoint": {
+    "message": "Introdu URL-ul de bază sau adresa completă pentru Chat Completions. Folosește HTTPS sau HTTP pentru localhost ori 127.0.0.1. Omite datele de autentificare, parametrii de interogare și fragmentele.",
+    "description": "Invalid custom endpoint URL"
+  },
+  "options_translation_aiModelRequired": {
+    "message": "Introdu ID-ul modelului folosit de server.",
+    "description": "Missing AI model ID"
+  },
+  "options_translation_aiInvalidKey": {
+    "message": "Introdu o cheie API validă, fără spații sau rânduri noi.",
+    "description": "Invalid AI API key"
+  },
+  "options_translation_aiPermissionDenied": {
+    "message": "Permite accesul la serverul IA din setările de traducere.",
+    "description": "AI endpoint host access denied or revoked"
+  },
+  "lyrics_translation_aiLoading": {
+    "message": "Se traduc versurile cu IA…",
+    "description": "Status shown while AI lyric translation is in progress"
+  },
+  "lyrics_translation_aiAuthentication": {
+    "message": "Traducerea cu IA a fost refuzată. Verifică cheia API și accesul la model în setări.",
+    "description": "HTTP 401 or 403 from the AI endpoint"
+  },
+  "lyrics_translation_aiBilling": {
+    "message": "Furnizorul de IA solicită plata. Verifică soldul sau limita de cheltuieli a cheii API.",
+    "description": "HTTP 402 from the configured AI provider"
+  },
+  "lyrics_translation_aiNotFound": {
+    "message": "Nu s-a găsit adresa sau ruta către model. Verifică URL-ul API și ID-ul complet al modelului.",
+    "description": "HTTP 404 from the configured AI provider"
+  },
+  "lyrics_translation_aiRateLimit": {
+    "message": "Prea multe cereri către IA. Încearcă mai târziu.",
+    "description": "HTTP 429 from the AI endpoint"
+  },
+  "lyrics_translation_aiTimeout": {
+    "message": "Timpul de așteptare pentru traducerea cu IA a expirat. Îl poți modifica în setările de traducere.",
+    "description": "AI request timeout"
+  },
+  "lyrics_translation_aiResponse": {
+    "message": "IA a returnat o traducere nevalidă. Verifică modelul ales în setări.",
+    "description": "Model response that cannot be mapped to lyric lines"
+  },
+  "lyrics_translation_aiConnection": {
+    "message": "Traducerea cu IA a eșuat. Verifică adresa API și modelul în setări.",
+    "description": "AI network error or unexpected HTTP response"
+  },
+  "options_translation_aiTemperature": {
+    "message": "Temperatură",
+    "description": "Optional sampling temperature for AI translation"
+  },
+  "options_translation_aiReasoning": {
+    "message": "Efort de raționament",
+    "description": "Optional reasoning effort for AI translation"
+  },
+  "options_translation_aiCompletionTokens": {
+    "message": "Număr maxim de tokeni generați",
+    "description": "Optional maximum generation tokens, including reasoning when supported"
+  },
+  "options_translation_aiTimeout": {
+    "message": "Timp de așteptare (s)",
+    "description": "Time allowed per batch, measured between content updates when streaming"
+  },
+  "options_translation_aiStream": {
+    "message": "Transmitere în flux",
+    "description": "Switch for live display of AI lyrics translations as they arrive"
+  },
+  "options_translation_aiStreamHint": {
+    "message": "Afișează traducerea în grupuri mici în timpul redării. Timpul de așteptare se aplică între actualizări.",
+    "description": "Explanation of the streaming translation switch"
+  },
+  "options_translation_aiPrompt": {
+    "message": "Instrucțiuni de traducere",
+    "description": "Label for the AI lyrics translation prompt options"
+  },
+  "options_translation_aiPromptOriginal": {
+    "message": "Implicite",
+    "description": "Default AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptEnhanced": {
+    "message": "Detaliate",
+    "description": "Detailed AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptCustom": {
+    "message": "Personalizate",
+    "description": "Option to write your own AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptOriginalHint": {
+    "message": "Păstrează versurile scurte și naturale, cu imagini, jocuri de cuvinte și repetiții.",
+    "description": "Explanation of the default translation prompt"
+  },
+  "options_translation_aiPromptEnhancedHint": {
+    "message": "Identifică limba fiecărui vers și păstrează interjecțiile, improvizațiile și vocile de fundal. În versurile multilingve păstrează fragmentele deja în limba țintă.",
+    "description": "Explanation of the detailed translation prompt"
+  },
+  "options_translation_aiPromptHint": {
+    "message": "Scrie propriile instrucțiuni. Extensia adaugă reguli pentru alinierea traducerii la fiecare vers.",
+    "description": "Explanation of the custom prompt and fixed line alignment rules"
+  },
+  "options_translation_aiPromptPreview": {
+    "message": "Vezi instrucțiunile",
+    "description": "Expand to read the selected built-in translation prompt"
+  },
+  "options_translation_aiPromptRequired": {
+    "message": "Scrie instrucțiuni sau alege o variantă integrată.",
+    "description": "Shown when the custom translation prompt is empty"
+  },
+  "options_translation_aiParameterDefault": {
+    "message": "Valoarea implicită a furnizorului",
+    "description": "Placeholder for an optional AI model parameter"
+  },
+  "options_translation_aiInvalidTemperature": {
+    "message": "Introdu o temperatură între 0 și 2 sau lasă necompletat.",
+    "description": "Invalid AI sampling temperature"
+  },
+  "options_translation_aiInvalidReasoning": {
+    "message": "Folosește litere, cifre, cratime sau linii de subliniere pentru efortul de raționament.",
+    "description": "Invalid AI reasoning effort identifier"
+  },
+  "options_translation_aiInvalidCompletionTokens": {
+    "message": "Introdu un întreg pozitiv pentru limita de tokeni sau lasă necompletat.",
+    "description": "Invalid AI maximum completion token count"
+  },
+  "options_translation_aiInvalidTimeout": {
+    "message": "Introdu un număr întreg de secunde între 1 și $MAX$ sau lasă necompletat.",
+    "description": "Invalid AI request timeout",
+    "placeholders": {
+      "max": { "content": "$1" }
+    }
+  },
+  "options_translation_aiCache": {
+    "message": "Cache pentru traduceri IA",
+    "description": "Heading for local AI translation storage"
+  },
+  "options_translation_aiCacheStats": {
+    "message": "Loturi folosite $COUNT$ / $LIMIT$ · $SIZE$ după comprimare",
+    "description": "Cached AI translation batches and compressed payload size",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "limit": { "content": "$2" },
+      "size": { "content": "$3" }
+    }
+  },
+  "options_translation_aiCacheHint": {
+    "message": "Traducerile rămân în acest browser fără termen de expirare. Când memoria cache se umple, fiecare lot nou îl înlocuiește pe cel nefolosit de cel mai mult timp.",
+    "description": "AI translation cache retention and eviction policy"
+  },
+  "options_translation_aiCacheStatsFailed": {
+    "message": "Utilizarea memoriei cache nu este disponibilă.",
+    "description": "Shown when the AI translation cache size cannot be read"
+  },
+  "options_translation_aiClearCache": {
+    "message": "Golește cache-ul traducerilor IA",
+    "description": "Button that clears AI lyrics translations stored in the current browser"
+  },
+  "options_translation_aiCacheCleared": {
+    "message": "Cache-ul traducerilor IA a fost golit.",
+    "description": "Status shown after clearing AI translation cache"
+  },
+  "options_translation_aiCacheClearFailed": {
+    "message": "Nu s-a putut goli cache-ul traducerilor IA.",
+    "description": "Error shown when clearing the AI translation cache fails"
+  },
+  "lyrics_translation_aiParameters": {
+    "message": "IA a refuzat cererea. Verifică modelul și parametrii opționali în setări.",
+    "description": "Error for a bad request from the configured AI endpoint"
+  },
   "options_language_translationLanguage": {
     "message": "Limbă traducere",
     "description": "Translation language setting label"

@@ -81,6 +81,10 @@
 }
 
 #blyrics-loader[state="showing-message"]:after {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    max-width: 90%;
     animation-play-state: paused !important;
     background: none !important;
     -webkit-text-fill-color: var(--blyrics-ui-text-color) !important;

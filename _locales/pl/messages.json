@@ -383,6 +383,266 @@
     "message": "Tłumacz teksty piosenki",
     "description": "Translate song lyrics setting label"
   },
+  "options_translation_engine": {
+    "message": "Silnik tłumaczenia",
+    "description": "Translation engine setting label"
+  },
+  "options_translation_engineBuiltin": {
+    "message": "Wbudowany tłumacz",
+    "description": "Default translation engine"
+  },
+  "options_translation_current": {
+    "message": "Aktywny silnik",
+    "description": "Selected translation engine"
+  },
+  "options_translation_useBuiltin": {
+    "message": "Użyj wbudowanego tłumacza",
+    "description": "Switch back to the default translation engine"
+  },
+  "options_translation_disabledHint": {
+    "message": "Tłumaczenie tekstów jest wyłączone. Włącz je w ustawieniach języka rozszerzenia.",
+    "description": "Reminder for the separate lyrics translation switch"
+  },
+  "options_translation_advanced": {
+    "message": "Ustawienia zaawansowane",
+    "description": "Disclosure for optional generation settings"
+  },
+  "options_translation_aiModelHint": {
+    "message": "Wpisz ID modelu podane przez dostawcę",
+    "description": "Model identifier hint"
+  },
+  "options_translation_unsaved": {
+    "message": "Niezapisane zmiany",
+    "description": "Translation form has unsaved edits"
+  },
+  "options_translation_saving": {
+    "message": "Zapisywanie…",
+    "description": "Translation settings save in progress"
+  },
+  "options_translation_savedNeedsAccess": {
+    "message": "Zapisano ustawienia. Zapisz ponownie i zezwól na dostęp do punktu końcowego, aby rozpocząć tłumaczenie.",
+    "description": "Saved credentials with pending host permission"
+  },
+  "options_translation_stale": {
+    "message": "Ustawienia zmieniono w innej karcie. Odśwież stronę przed ponownym zapisem.",
+    "description": "Concurrent settings update"
+  },
+  "options_translation_engineAi": {
+    "message": "AI (zgodna z OpenAI)",
+    "description": "Custom AI translation engine name"
+  },
+  "options_translation_engineSave": {
+    "message": "Zapisz i używaj AI",
+    "description": "Button that saves the selected translation engine"
+  },
+  "options_translation_engineApplied": {
+    "message": "Zapisano ustawienia tłumaczenia.",
+    "description": "Status after saving the translation engine"
+  },
+  "options_translation_engineSaveFailed": {
+    "message": "Nie udało się wczytać lub zastosować ustawień silnika tłumaczenia.",
+    "description": "Translation settings storage error"
+  },
+  "options_translation_aiEndpoint": {
+    "message": "Bazowy URL lub punkt końcowy API",
+    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+  },
+  "options_translation_aiModel": {
+    "message": "ID modelu",
+    "description": "Model ID on the user's AI endpoint"
+  },
+  "options_translation_aiKey": {
+    "message": "Klucz API",
+    "description": "AI provider credential field label"
+  },
+  "options_translation_aiKeyOptional": {
+    "message": "Opcjonalny dla usług lokalnych",
+    "description": "Placeholder for an optional API key"
+  },
+  "options_translation_aiKeyStored": {
+    "message": "Pozostaw puste, aby użyć zapisanego klucza",
+    "description": "Placeholder when the endpoint has a saved API key"
+  },
+  "options_translation_aiRemoveKey": {
+    "message": "Usuń zapisany klucz",
+    "description": "Button that removes the stored API key"
+  },
+  "options_translation_aiKeyRemoved": {
+    "message": "Usunięto zapisany klucz.",
+    "description": "Status after removing the saved API key"
+  },
+  "options_translation_aiDisclosure": {
+    "message": "Po włączeniu tłumaczenia AI teksty i instrukcje trafiają pod powyższy adres. Klucz API jest przechowywany na tym urządzeniu i wysyłany tylko pod ten adres.",
+    "description": "Data disclosure shown before saving AI translation settings"
+  },
+  "options_translation_aiInvalidEndpoint": {
+    "message": "Podaj bazowy URL lub pełny adres punktu końcowego Chat Completions. Użyj HTTPS lub HTTP dla localhost lub 127.0.0.1. Pomiń dane logowania, parametry zapytania i fragmenty adresu.",
+    "description": "Invalid custom endpoint URL"
+  },
+  "options_translation_aiModelRequired": {
+    "message": "Wpisz ID modelu używanego przez punkt końcowy.",
+    "description": "Missing AI model ID"
+  },
+  "options_translation_aiInvalidKey": {
+    "message": "Wpisz prawidłowy klucz API bez spacji i znaków nowego wiersza.",
+    "description": "Invalid AI API key"
+  },
+  "options_translation_aiPermissionDenied": {
+    "message": "Zezwól na dostęp do punktu końcowego AI w ustawieniach tłumaczenia.",
+    "description": "AI endpoint host access denied or revoked"
+  },
+  "lyrics_translation_aiLoading": {
+    "message": "Tłumaczenie tekstu przez AI…",
+    "description": "Status shown while AI lyric translation is in progress"
+  },
+  "lyrics_translation_aiAuthentication": {
+    "message": "Odmowa tłumaczenia AI. Sprawdź klucz API i dostęp do modelu w ustawieniach.",
+    "description": "HTTP 401 or 403 from the AI endpoint"
+  },
+  "lyrics_translation_aiBilling": {
+    "message": "Dostawca AI wymaga płatności. Sprawdź saldo lub limit wydatków klucza API.",
+    "description": "HTTP 402 from the configured AI provider"
+  },
+  "lyrics_translation_aiNotFound": {
+    "message": "Nie znaleziono punktu końcowego lub ścieżki do modelu. Sprawdź URL API i pełne ID modelu.",
+    "description": "HTTP 404 from the configured AI provider"
+  },
+  "lyrics_translation_aiRateLimit": {
+    "message": "Za dużo żądań do AI. Spróbuj później.",
+    "description": "HTTP 429 from the AI endpoint"
+  },
+  "lyrics_translation_aiTimeout": {
+    "message": "Upłynął limit czasu tłumaczenia AI. Możesz go zmienić w ustawieniach tłumaczenia.",
+    "description": "AI request timeout"
+  },
+  "lyrics_translation_aiResponse": {
+    "message": "AI zwróciła nieprawidłowe tłumaczenie. Sprawdź wybrany model w ustawieniach.",
+    "description": "Model response that cannot be mapped to lyric lines"
+  },
+  "lyrics_translation_aiConnection": {
+    "message": "Tłumaczenie AI nie powiodło się. Sprawdź punkt końcowy API i model w ustawieniach.",
+    "description": "AI network error or unexpected HTTP response"
+  },
+  "options_translation_aiTemperature": {
+    "message": "Temperatura",
+    "description": "Optional sampling temperature for AI translation"
+  },
+  "options_translation_aiReasoning": {
+    "message": "Poziom rozumowania",
+    "description": "Optional reasoning effort for AI translation"
+  },
+  "options_translation_aiCompletionTokens": {
+    "message": "Limit tokenów wyjściowych",
+    "description": "Optional maximum generation tokens, including reasoning when supported"
+  },
+  "options_translation_aiTimeout": {
+    "message": "Limit czasu żądania (s)",
+    "description": "Time allowed per batch, measured between content updates when streaming"
+  },
+  "options_translation_aiStream": {
+    "message": "Przesyłanie strumieniowe",
+    "description": "Switch for live display of AI lyrics translations as they arrive"
+  },
+  "options_translation_aiStreamHint": {
+    "message": "Wyświetla tłumaczenie małymi partiami podczas odtwarzania. Limit czasu dotyczy przerw między aktualizacjami.",
+    "description": "Explanation of the streaming translation switch"
+  },
+  "options_translation_aiPrompt": {
+    "message": "Instrukcje tłumaczenia",
+    "description": "Label for the AI lyrics translation prompt options"
+  },
+  "options_translation_aiPromptOriginal": {
+    "message": "Domyślne",
+    "description": "Default AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptEnhanced": {
+    "message": "Szczegółowe",
+    "description": "Detailed AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptCustom": {
+    "message": "Własne",
+    "description": "Option to write your own AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptOriginalHint": {
+    "message": "Zachowuje krótkie, naturalne wersy, obrazowość, gry słów i powtórzenia.",
+    "description": "Explanation of the default translation prompt"
+  },
+  "options_translation_aiPromptEnhancedHint": {
+    "message": "Rozpoznaje język każdego wersu i zachowuje wykrzyknienia, improwizacje i chórki. W wersach wielojęzycznych pozostawia fragmenty w języku docelowym bez zmian.",
+    "description": "Explanation of the detailed translation prompt"
+  },
+  "options_translation_aiPromptHint": {
+    "message": "Napisz własne instrukcje. Rozszerzenie doda reguły dopasowania tłumaczeń do wersów.",
+    "description": "Explanation of the custom prompt and fixed line alignment rules"
+  },
+  "options_translation_aiPromptPreview": {
+    "message": "Pokaż instrukcje",
+    "description": "Expand to read the selected built-in translation prompt"
+  },
+  "options_translation_aiPromptRequired": {
+    "message": "Wpisz własne instrukcje lub wybierz gotowe.",
+    "description": "Shown when the custom translation prompt is empty"
+  },
+  "options_translation_aiParameterDefault": {
+    "message": "Domyślne ustawienie dostawcy",
+    "description": "Placeholder for an optional AI model parameter"
+  },
+  "options_translation_aiInvalidTemperature": {
+    "message": "Podaj temperaturę od 0 do 2 lub pozostaw pole puste.",
+    "description": "Invalid AI sampling temperature"
+  },
+  "options_translation_aiInvalidReasoning": {
+    "message": "Dla poziomu rozumowania użyj liter, cyfr, łączników lub podkreśleń.",
+    "description": "Invalid AI reasoning effort identifier"
+  },
+  "options_translation_aiInvalidCompletionTokens": {
+    "message": "Podaj dodatnią liczbę całkowitą jako limit tokenów lub pozostaw pole puste.",
+    "description": "Invalid AI maximum completion token count"
+  },
+  "options_translation_aiInvalidTimeout": {
+    "message": "Podaj całkowitą liczbę sekund od 1 do $MAX$ lub pozostaw pole puste.",
+    "description": "Invalid AI request timeout",
+    "placeholders": {
+      "max": { "content": "$1" }
+    }
+  },
+  "options_translation_aiCache": {
+    "message": "Pamięć podręczna tłumaczeń AI",
+    "description": "Heading for local AI translation storage"
+  },
+  "options_translation_aiCacheStats": {
+    "message": "Partie $COUNT$ / $LIMIT$ · Po kompresji $SIZE$",
+    "description": "Cached AI translation batches and compressed payload size",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "limit": { "content": "$2" },
+      "size": { "content": "$3" }
+    }
+  },
+  "options_translation_aiCacheHint": {
+    "message": "Tłumaczenia pozostają w tej przeglądarce bezterminowo. Gdy pamięć się zapełni, nowa partia zastąpi tę, która była najdłużej nieużywana.",
+    "description": "AI translation cache retention and eviction policy"
+  },
+  "options_translation_aiCacheStatsFailed": {
+    "message": "Dane o użyciu pamięci są niedostępne.",
+    "description": "Shown when the AI translation cache size cannot be read"
+  },
+  "options_translation_aiClearCache": {
+    "message": "Wyczyść pamięć tłumaczeń AI",
+    "description": "Button that clears AI lyrics translations stored in the current browser"
+  },
+  "options_translation_aiCacheCleared": {
+    "message": "Wyczyszczono pamięć tłumaczeń AI.",
+    "description": "Status shown after clearing AI translation cache"
+  },
+  "options_translation_aiCacheClearFailed": {
+    "message": "Nie udało się wyczyścić pamięci tłumaczeń AI.",
+    "description": "Error shown when clearing the AI translation cache fails"
+  },
+  "lyrics_translation_aiParameters": {
+    "message": "AI odrzuciła żądanie. Sprawdź model i parametry opcjonalne w ustawieniach.",
+    "description": "Error for a bad request from the configured AI endpoint"
+  },
   "options_language_translationLanguage": {
     "message": "Język tłumaczenia",
     "description": "Translation language setting label"

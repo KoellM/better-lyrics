@@ -11,6 +11,7 @@
 import { buildStoreThemeContent, saveCustomCss } from "@core/customCss";
 import { getAppliedStoreThemeId, getLocalStorage, getSyncStorage } from "@core/storage";
 import { initBackgroundAuth } from "@modules/auth/backgroundAuth";
+import { initAiTranslation } from "@modules/aiTranslation/background";
 import {
   getInstalledStoreThemes,
   getInstalledTheme,
@@ -163,5 +164,6 @@ chrome.runtime.onMessage.addListener(request => {
 });
 
 initBackgroundAuth();
+initAiTranslation();
 initIdentityBackupWatcher(error => warnBackground("Identity backup watcher failed:", error));
 initIdentityFileDownloads(error => warnBackground("Identity download failed:", error));

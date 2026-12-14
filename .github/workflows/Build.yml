@@ -4,7 +4,11 @@ on:
   push:
     branches:
       - master
+      - ai-translation
   pull_request:
+
+permissions:
+  contents: read
 
 env:
   HAS_R2_SECRETS: ${{ secrets.R2_SOURCEMAPS_ACCESS_KEY_ID != '' && secrets.R2_SOURCEMAPS_SECRET_ACCESS_KEY != '' && vars.R2_SOURCEMAPS_ENDPOINT != '' && vars.R2_SOURCEMAPS_BUCKET != '' && vars.SOURCEMAPS_API_URL != '' }}

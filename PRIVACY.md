@@ -24,6 +24,14 @@ When you use Better Lyrics, we automatically collect certain information that yo
 
 We do not have user accounts and do not require you to provide any personal information to use Better Lyrics.
 
+### 2.3. Optional Lyrics Translation
+
+The built-in translation engine uses Unison and Google Translate. Unison may receive the video ID along with lyric text and language information. Romanization can use these services independently of your translation choice.
+
+With AI translation enabled, the extension sends lyric text, language information, the selected model ID, generation settings and translation instructions directly to your configured OpenAI-compatible endpoint. If you supply an API key, the extension stores it in this browser profile and sends it to that endpoint for authentication. Browser sync excludes your AI configuration and key. The endpoint operator's data handling and retention rules apply. You can switch engines, turn off translation, or remove the key in the translation settings.
+
+The extension compresses completed AI translations and stores them in this browser profile without a time limit. It keeps up to 10,000 batches. When the cache is full, each new batch replaces the least recently used one. You can view cache usage and clear these translations in the translation settings. Clearing the regular lyrics cache or removing your API key leaves cached AI translations in place.
+
 ## 3. How We Use Your Information
 
 We use the information we collect for the following purposes:

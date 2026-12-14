@@ -1,13 +1,25 @@
 import { AppState } from "@core/appState";
+import type { LyricDecorations } from "@modules/lyrics/injectLyrics";
 import { currentViewLyrics, hasNoLyricsPlaceholder } from "@modules/lyrics/viewLyrics";
-import { sendLyrics, sendLyricsSynced } from "@modules/ui/pictureInPicture/bridge";
+import { sendDecorations, sendLyrics, sendLyricsSynced } from "@modules/ui/pictureInPicture/bridge";
+
+let publishedInjectionId: number | undefined;
 
 /**
  * Hands the floating window the lyrics it renders and the settings it renders them against. Called
  * from every point where what the window shows would change: an injection, a cleanup, a theme
  * change, an offset nudge, a translation or romanization batch landing, and the window opening.
  */
-export function publishPictureInPictureLyrics(): void {
+export function publishPictureInPictureLyrics(decorations?: LyricDecorations): void {
+  const injectionId = AppState.currentInjectionId;
+  if (decorations) {
+    if (!AppState.isPictureInPictureOpen) return;
+    if (publishedInjectionId === injectionId) {
+      sendDecorations({ injectionId, decorations });
+      return;
+    }
+  }
+
   const lyricData = AppState.lyricData;
   const isSettled = lyricData !== null && !lyricData.isProvisional;
   const syncType = isSettled ? lyricData.syncType : "none";
@@ -18,6 +30,7 @@ export function publishPictureInPictureLyrics(): void {
   if (!AppState.isPictureInPictureOpen) return;
 
   sendLyrics({
+    injectionId,
     ...currentViewLyrics(),
     syncType,
     title: lyricData?.song ?? "",
@@ -30,4 +43,5 @@ export function publishPictureInPictureLyrics(): void {
     passiveScrollEnabled: AppState.isPassiveScrollEnabled,
     suppressZeroTimeUntil: AppState.suppressZeroTime,
   });
+  publishedInjectionId = injectionId;
 }

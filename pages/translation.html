@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>__MSG_options_translation_engine__ · Better Lyrics</title>
+    <link rel="stylesheet" href="/fonts/fonts.css">
+    <link rel="stylesheet" href="../src/ui/tokens.css">
+    <link rel="stylesheet" href="../src/ui/primitives.css">
+    <link rel="stylesheet" href="../src/options/translation.css">
+    <style>body:not(.i18n-ready){opacity:0}</style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/images/icons/icon-48.png" alt="" width="28" height="28">
+        <span>Better Lyrics</span>
+      </header>
+      <h1>__MSG_options_translation_engine__</h1>
+      <section class="ui-card">
+        <div class="ui-row">
+          <div>
+            <span class="ui-row__sub">__MSG_options_translation_current__</span>
+            <strong id="current"></strong>
+          </div>
+          <button type="button" class="ui-button" id="builtin" hidden>__MSG_options_translation_useBuiltin__</button>
+        </div>
+        <p id="disabled-hint" hidden>__MSG_options_translation_disabledHint__</p>
+      </section>
+      <form id="configuration" autocomplete="off" novalidate>
+        <fieldset disabled>
+          <section class="ui-card">
+            <h2 class="ui-card__head">__MSG_options_translation_engineAi__</h2>
+            <div class="fields">
+              <label for="endpoint">__MSG_options_translation_aiEndpoint__</label>
+              <input class="ui-field" id="endpoint" type="url" placeholder="https://example.com/v1" required maxlength="2048" spellcheck="false">
+              <label for="model">__MSG_options_translation_aiModel__</label>
+              <input class="ui-field" id="model" type="text" placeholder="__MSG_options_translation_aiModelHint__" maxlength="200" required spellcheck="false">
+              <label for="key">__MSG_options_translation_aiKey__</label>
+              <div class="key">
+                <input class="ui-field" id="key" type="password" maxlength="4096" autocomplete="new-password" spellcheck="false">
+                <button class="ui-button ui-button--ghost" id="remove-key" type="button" hidden>__MSG_options_translation_aiRemoveKey__</button>
+              </div>
+            </div>
+            <div class="ui-row">
+              <span>
+                <span id="stream-label">__MSG_options_translation_aiStream__</span>
+                <span class="ui-row__sub" id="stream-hint">__MSG_options_translation_aiStreamHint__</span>
+              </span>
+              <label class="ui-switch">
+                <input class="ui-switch__input" type="checkbox" role="switch" id="stream" aria-labelledby="stream-label" aria-describedby="stream-hint">
+                <span class="ui-switch__track" aria-hidden="true"></span>
+              </label>
+            </div>
+            <div class="fields">
+              <span id="prompt-label">__MSG_options_translation_aiPrompt__</span>
+              <div class="ui-filter-bar__options" id="prompt-modes" role="radiogroup" aria-labelledby="prompt-label" aria-describedby="prompt-hint">
+                <label class="ui-chip">
+                  <input type="radio" name="prompt-mode" value="original" checked>
+                  <span>__MSG_options_translation_aiPromptOriginal__</span>
+                </label>
+                <label class="ui-chip">
+                  <input type="radio" name="prompt-mode" value="enhanced">
+                  <span>__MSG_options_translation_aiPromptEnhanced__</span>
+                </label>
+                <label class="ui-chip">
+                  <input type="radio" name="prompt-mode" value="custom">
+                  <span>__MSG_options_translation_aiPromptCustom__</span>
+                </label>
+              </div>
+              <div class="prompt-content">
+                <span class="ui-row__sub" id="prompt-hint"></span>
+                <details id="prompt-preview">
+                  <summary>__MSG_options_translation_aiPromptPreview__</summary>
+                  <div lang="en"></div>
+                </details>
+                <textarea id="prompt" class="ui-field" rows="7" spellcheck="false" aria-labelledby="prompt-label" aria-describedby="prompt-hint" hidden></textarea>
+              </div>
+            </div>
+            <details>
+              <summary>__MSG_options_translation_advanced__</summary>
+              <div class="fields">
+                <label for="temperature">__MSG_options_translation_aiTemperature__</label>
+                <input class="ui-field" type="number" min="0" max="2" step="any" id="temperature" placeholder="__MSG_options_translation_aiParameterDefault__">
+                <label for="reasoning">__MSG_options_translation_aiReasoning__</label>
+                <input class="ui-field" type="text" maxlength="32" id="reasoning" placeholder="__MSG_options_translation_aiParameterDefault__" list="efforts" spellcheck="false">
+                <datalist id="efforts">
+                  <option value="none"></option><option value="minimal"></option><option value="low"></option>
+                  <option value="medium"></option><option value="high"></option><option value="xhigh"></option><option value="max"></option>
+                </datalist>
+                <label for="tokens">__MSG_options_translation_aiCompletionTokens__</label>
+                <input class="ui-field" type="number" min="1" step="1" id="tokens" placeholder="__MSG_options_translation_aiParameterDefault__">
+                <label for="timeout">__MSG_options_translation_aiTimeout__</label>
+                <input class="ui-field" type="number" min="1" step="1" id="timeout">
+              </div>
+            </details>
+            <p>__MSG_options_translation_aiDisclosure__</p>
+          </section>
+          <section class="ui-card">
+            <div class="ui-row">
+              <div>
+                <strong>__MSG_options_translation_aiCache__</strong>
+                <span class="ui-row__sub" id="cache-stats" aria-live="polite"></span>
+              </div>
+              <button type="button" class="ui-button ui-button--ghost" id="clear-cache">__MSG_options_translation_aiClearCache__</button>
+            </div>
+            <p>__MSG_options_translation_aiCacheHint__</p>
+          </section>
+          <footer>
+            <button type="submit" class="ui-button ui-button--accent">__MSG_options_translation_engineSave__</button>
+          </footer>
+        </fieldset>
+        <output role="status" aria-live="polite" id="status"></output>
+      </form>
+    </main>
+    <script type="module" src="../src/options/translation.ts"></script>
+  </body>
+</html>

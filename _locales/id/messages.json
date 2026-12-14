@@ -383,6 +383,266 @@
     "message": "Terjemahkan lirik lagu",
     "description": "Translate song lyrics setting label"
   },
+  "options_translation_engine": {
+    "message": "Mesin terjemahan",
+    "description": "Translation engine setting label"
+  },
+  "options_translation_engineBuiltin": {
+    "message": "Terjemahan bawaan",
+    "description": "Default translation engine"
+  },
+  "options_translation_current": {
+    "message": "Mesin aktif",
+    "description": "Selected translation engine"
+  },
+  "options_translation_useBuiltin": {
+    "message": "Gunakan terjemahan bawaan",
+    "description": "Switch back to the default translation engine"
+  },
+  "options_translation_disabledHint": {
+    "message": "Terjemahan lirik nonaktif. Aktifkan di pengaturan bahasa ekstensi.",
+    "description": "Reminder for the separate lyrics translation switch"
+  },
+  "options_translation_advanced": {
+    "message": "Pengaturan lanjutan",
+    "description": "Disclosure for optional generation settings"
+  },
+  "options_translation_aiModelHint": {
+    "message": "Masukkan ID model dari penyedia",
+    "description": "Model identifier hint"
+  },
+  "options_translation_unsaved": {
+    "message": "Perubahan belum disimpan",
+    "description": "Translation form has unsaved edits"
+  },
+  "options_translation_saving": {
+    "message": "Menyimpan…",
+    "description": "Translation settings save in progress"
+  },
+  "options_translation_savedNeedsAccess": {
+    "message": "Pengaturan disimpan. Simpan lagi dan izinkan akses ke endpoint untuk mulai menerjemahkan.",
+    "description": "Saved credentials with pending host permission"
+  },
+  "options_translation_stale": {
+    "message": "Pengaturan berubah di tab lain. Muat ulang halaman sebelum menyimpan lagi.",
+    "description": "Concurrent settings update"
+  },
+  "options_translation_engineAi": {
+    "message": "AI (kompatibel dengan OpenAI)",
+    "description": "Custom AI translation engine name"
+  },
+  "options_translation_engineSave": {
+    "message": "Simpan dan gunakan AI",
+    "description": "Button that saves the selected translation engine"
+  },
+  "options_translation_engineApplied": {
+    "message": "Pengaturan terjemahan disimpan.",
+    "description": "Status after saving the translation engine"
+  },
+  "options_translation_engineSaveFailed": {
+    "message": "Gagal memuat atau menerapkan pengaturan mesin terjemahan.",
+    "description": "Translation settings storage error"
+  },
+  "options_translation_aiEndpoint": {
+    "message": "URL dasar atau endpoint API",
+    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+  },
+  "options_translation_aiModel": {
+    "message": "ID model",
+    "description": "Model ID on the user's AI endpoint"
+  },
+  "options_translation_aiKey": {
+    "message": "Kunci API",
+    "description": "AI provider credential field label"
+  },
+  "options_translation_aiKeyOptional": {
+    "message": "Opsional untuk layanan lokal",
+    "description": "Placeholder for an optional API key"
+  },
+  "options_translation_aiKeyStored": {
+    "message": "Kosongkan untuk memakai kunci tersimpan",
+    "description": "Placeholder when the endpoint has a saved API key"
+  },
+  "options_translation_aiRemoveKey": {
+    "message": "Hapus kunci tersimpan",
+    "description": "Button that removes the stored API key"
+  },
+  "options_translation_aiKeyRemoved": {
+    "message": "Kunci tersimpan dihapus.",
+    "description": "Status after removing the saved API key"
+  },
+  "options_translation_aiDisclosure": {
+    "message": "Saat aktif, terjemahan AI mengirim lirik dan instruksi Anda ke endpoint di atas. Kunci API disimpan di perangkat ini dan hanya dikirim ke endpoint tersebut.",
+    "description": "Data disclosure shown before saving AI translation settings"
+  },
+  "options_translation_aiInvalidEndpoint": {
+    "message": "Masukkan URL dasar atau endpoint lengkap Chat Completions. Gunakan HTTPS, atau HTTP untuk localhost atau 127.0.0.1. Jangan sertakan kredensial, parameter kueri, atau fragmen URL.",
+    "description": "Invalid custom endpoint URL"
+  },
+  "options_translation_aiModelRequired": {
+    "message": "Masukkan ID model yang digunakan endpoint.",
+    "description": "Missing AI model ID"
+  },
+  "options_translation_aiInvalidKey": {
+    "message": "Masukkan kunci API yang valid tanpa spasi atau baris baru.",
+    "description": "Invalid AI API key"
+  },
+  "options_translation_aiPermissionDenied": {
+    "message": "Izinkan akses ke endpoint AI di pengaturan terjemahan.",
+    "description": "AI endpoint host access denied or revoked"
+  },
+  "lyrics_translation_aiLoading": {
+    "message": "Menerjemahkan lirik dengan AI…",
+    "description": "Status shown while AI lyric translation is in progress"
+  },
+  "lyrics_translation_aiAuthentication": {
+    "message": "Terjemahan AI ditolak. Periksa kunci API dan akses model di pengaturan.",
+    "description": "HTTP 401 or 403 from the AI endpoint"
+  },
+  "lyrics_translation_aiBilling": {
+    "message": "Penyedia AI meminta pembayaran. Periksa saldo atau batas pengeluaran kunci API.",
+    "description": "HTTP 402 from the configured AI provider"
+  },
+  "lyrics_translation_aiNotFound": {
+    "message": "Endpoint atau rute ke model tidak ditemukan. Periksa URL API dan ID model lengkap.",
+    "description": "HTTP 404 from the configured AI provider"
+  },
+  "lyrics_translation_aiRateLimit": {
+    "message": "Batas permintaan AI tercapai. Coba lagi nanti.",
+    "description": "HTTP 429 from the AI endpoint"
+  },
+  "lyrics_translation_aiTimeout": {
+    "message": "Waktu terjemahan AI habis. Sesuaikan batas waktu di pengaturan terjemahan.",
+    "description": "AI request timeout"
+  },
+  "lyrics_translation_aiResponse": {
+    "message": "AI mengembalikan terjemahan yang tidak valid. Periksa model yang dipilih di pengaturan.",
+    "description": "Model response that cannot be mapped to lyric lines"
+  },
+  "lyrics_translation_aiConnection": {
+    "message": "Terjemahan AI gagal. Periksa endpoint API dan model di pengaturan.",
+    "description": "AI network error or unexpected HTTP response"
+  },
+  "options_translation_aiTemperature": {
+    "message": "Suhu",
+    "description": "Optional sampling temperature for AI translation"
+  },
+  "options_translation_aiReasoning": {
+    "message": "Tingkat penalaran",
+    "description": "Optional reasoning effort for AI translation"
+  },
+  "options_translation_aiCompletionTokens": {
+    "message": "Batas token keluaran",
+    "description": "Optional maximum generation tokens, including reasoning when supported"
+  },
+  "options_translation_aiTimeout": {
+    "message": "Batas waktu permintaan (detik)",
+    "description": "Time allowed per batch, measured between content updates when streaming"
+  },
+  "options_translation_aiStream": {
+    "message": "Streaming",
+    "description": "Switch for live display of AI lyrics translations as they arrive"
+  },
+  "options_translation_aiStreamHint": {
+    "message": "Tampilkan terjemahan sedikit demi sedikit saat pemutaran. Batas waktu berlaku di antara pembaruan.",
+    "description": "Explanation of the streaming translation switch"
+  },
+  "options_translation_aiPrompt": {
+    "message": "Instruksi terjemahan",
+    "description": "Label for the AI lyrics translation prompt options"
+  },
+  "options_translation_aiPromptOriginal": {
+    "message": "Bawaan",
+    "description": "Default AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptEnhanced": {
+    "message": "Terperinci",
+    "description": "Detailed AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptCustom": {
+    "message": "Kustom",
+    "description": "Option to write your own AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptOriginalHint": {
+    "message": "Menjaga baris tetap singkat dan alami tanpa menghilangkan imaji, permainan kata, atau pengulangan.",
+    "description": "Explanation of the default translation prompt"
+  },
+  "options_translation_aiPromptEnhancedHint": {
+    "message": "Mengenali bahasa tiap baris dan mempertahankan seruan, improvisasi, serta vokal latar. Pada baris multibahasa, bagian yang sudah dalam bahasa tujuan tetap utuh.",
+    "description": "Explanation of the detailed translation prompt"
+  },
+  "options_translation_aiPromptHint": {
+    "message": "Tulis instruksi Anda. Ekstensi menambahkan aturan untuk menyelaraskan terjemahan dengan setiap baris lirik.",
+    "description": "Explanation of the custom prompt and fixed line alignment rules"
+  },
+  "options_translation_aiPromptPreview": {
+    "message": "Lihat instruksi",
+    "description": "Expand to read the selected built-in translation prompt"
+  },
+  "options_translation_aiPromptRequired": {
+    "message": "Masukkan instruksi sendiri atau pilih instruksi bawaan.",
+    "description": "Shown when the custom translation prompt is empty"
+  },
+  "options_translation_aiParameterDefault": {
+    "message": "Bawaan penyedia",
+    "description": "Placeholder for an optional AI model parameter"
+  },
+  "options_translation_aiInvalidTemperature": {
+    "message": "Masukkan suhu dari 0 hingga 2 atau kosongkan.",
+    "description": "Invalid AI sampling temperature"
+  },
+  "options_translation_aiInvalidReasoning": {
+    "message": "Gunakan huruf, angka, tanda hubung, atau garis bawah untuk tingkat penalaran.",
+    "description": "Invalid AI reasoning effort identifier"
+  },
+  "options_translation_aiInvalidCompletionTokens": {
+    "message": "Masukkan bilangan bulat positif untuk batas token atau kosongkan.",
+    "description": "Invalid AI maximum completion token count"
+  },
+  "options_translation_aiInvalidTimeout": {
+    "message": "Masukkan bilangan bulat dari 1 hingga $MAX$ detik atau kosongkan.",
+    "description": "Invalid AI request timeout",
+    "placeholders": {
+      "max": { "content": "$1" }
+    }
+  },
+  "options_translation_aiCache": {
+    "message": "Cache terjemahan AI",
+    "description": "Heading for local AI translation storage"
+  },
+  "options_translation_aiCacheStats": {
+    "message": "$COUNT$ / $LIMIT$ batch · $SIZE$ setelah kompresi",
+    "description": "Cached AI translation batches and compressed payload size",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "limit": { "content": "$2" },
+      "size": { "content": "$3" }
+    }
+  },
+  "options_translation_aiCacheHint": {
+    "message": "Terjemahan disimpan di browser ini tanpa kedaluwarsa. Saat cache penuh, batch baru menggantikan batch yang paling lama tidak digunakan.",
+    "description": "AI translation cache retention and eviction policy"
+  },
+  "options_translation_aiCacheStatsFailed": {
+    "message": "Penggunaan cache tidak tersedia.",
+    "description": "Shown when the AI translation cache size cannot be read"
+  },
+  "options_translation_aiClearCache": {
+    "message": "Hapus cache terjemahan AI",
+    "description": "Button that clears AI lyrics translations stored in the current browser"
+  },
+  "options_translation_aiCacheCleared": {
+    "message": "Cache terjemahan AI dihapus.",
+    "description": "Status shown after clearing AI translation cache"
+  },
+  "options_translation_aiCacheClearFailed": {
+    "message": "Gagal menghapus cache terjemahan AI.",
+    "description": "Error shown when clearing the AI translation cache fails"
+  },
+  "lyrics_translation_aiParameters": {
+    "message": "Endpoint AI menolak permintaan. Periksa model dan parameter opsional di pengaturan.",
+    "description": "Error for a bad request from the configured AI endpoint"
+  },
   "options_language_translationLanguage": {
     "message": "Bahasa terjemahan",
     "description": "Translation language setting label"

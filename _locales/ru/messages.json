@@ -383,6 +383,266 @@
     "message": "Переводить тексты песен",
     "description": "Translate song lyrics setting label"
   },
+  "options_translation_engine": {
+    "message": "Сервис перевода",
+    "description": "Translation engine setting label"
+  },
+  "options_translation_engineBuiltin": {
+    "message": "Встроенный перевод",
+    "description": "Default translation engine"
+  },
+  "options_translation_current": {
+    "message": "Текущий сервис",
+    "description": "Selected translation engine"
+  },
+  "options_translation_useBuiltin": {
+    "message": "Включить встроенный перевод",
+    "description": "Switch back to the default translation engine"
+  },
+  "options_translation_disabledHint": {
+    "message": "Перевод текстов песен отключён. Включите его в языковых настройках расширения.",
+    "description": "Reminder for the separate lyrics translation switch"
+  },
+  "options_translation_advanced": {
+    "message": "Дополнительные настройки",
+    "description": "Disclosure for optional generation settings"
+  },
+  "options_translation_aiModelHint": {
+    "message": "Введите ID модели от поставщика",
+    "description": "Model identifier hint"
+  },
+  "options_translation_unsaved": {
+    "message": "Есть несохранённые изменения",
+    "description": "Translation form has unsaved edits"
+  },
+  "options_translation_saving": {
+    "message": "Сохранение…",
+    "description": "Translation settings save in progress"
+  },
+  "options_translation_savedNeedsAccess": {
+    "message": "Настройки сохранены. Чтобы начать перевод, снова нажмите кнопку сохранения и разрешите доступ к серверу.",
+    "description": "Saved credentials with pending host permission"
+  },
+  "options_translation_stale": {
+    "message": "Настройки изменились в другой вкладке. Обновите страницу перед сохранением.",
+    "description": "Concurrent settings update"
+  },
+  "options_translation_engineAi": {
+    "message": "ИИ (совместимый с OpenAI)",
+    "description": "Custom AI translation engine name"
+  },
+  "options_translation_engineSave": {
+    "message": "Сохранить и использовать ИИ",
+    "description": "Button that saves the selected translation engine"
+  },
+  "options_translation_engineApplied": {
+    "message": "Настройки перевода сохранены.",
+    "description": "Status after saving the translation engine"
+  },
+  "options_translation_engineSaveFailed": {
+    "message": "Не удалось загрузить или применить настройки сервиса перевода.",
+    "description": "Translation settings storage error"
+  },
+  "options_translation_aiEndpoint": {
+    "message": "Базовый URL или полный адрес API",
+    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+  },
+  "options_translation_aiModel": {
+    "message": "ID модели",
+    "description": "Model ID on the user's AI endpoint"
+  },
+  "options_translation_aiKey": {
+    "message": "Ключ API",
+    "description": "AI provider credential field label"
+  },
+  "options_translation_aiKeyOptional": {
+    "message": "Для локальных сервисов необязательно",
+    "description": "Placeholder for an optional API key"
+  },
+  "options_translation_aiKeyStored": {
+    "message": "Оставьте пустым для использования сохранённого ключа",
+    "description": "Placeholder when the endpoint has a saved API key"
+  },
+  "options_translation_aiRemoveKey": {
+    "message": "Удалить сохранённый ключ",
+    "description": "Button that removes the stored API key"
+  },
+  "options_translation_aiKeyRemoved": {
+    "message": "Сохранённый ключ удалён.",
+    "description": "Status after removing the saved API key"
+  },
+  "options_translation_aiDisclosure": {
+    "message": "При переводе с ИИ тексты песен и инструкции отправляются по указанному выше адресу. Ключ API хранится на этом устройстве и отправляется только по этому адресу.",
+    "description": "Data disclosure shown before saving AI translation settings"
+  },
+  "options_translation_aiInvalidEndpoint": {
+    "message": "Введите базовый URL или полный адрес Chat Completions. Используйте HTTPS. HTTP разрешён только для localhost и 127.0.0.1. Уберите из URL учётные данные, параметры запроса и фрагменты.",
+    "description": "Invalid custom endpoint URL"
+  },
+  "options_translation_aiModelRequired": {
+    "message": "Введите ID модели, которую использует сервер.",
+    "description": "Missing AI model ID"
+  },
+  "options_translation_aiInvalidKey": {
+    "message": "Введите действующий ключ API без пробелов и переносов строк.",
+    "description": "Invalid AI API key"
+  },
+  "options_translation_aiPermissionDenied": {
+    "message": "Разрешите доступ к серверу ИИ в настройках перевода.",
+    "description": "AI endpoint host access denied or revoked"
+  },
+  "lyrics_translation_aiLoading": {
+    "message": "ИИ переводит текст песни…",
+    "description": "Status shown while AI lyric translation is in progress"
+  },
+  "lyrics_translation_aiAuthentication": {
+    "message": "Отказано в переводе с ИИ. Проверьте ключ API и доступ к модели в настройках.",
+    "description": "HTTP 401 or 403 from the AI endpoint"
+  },
+  "lyrics_translation_aiBilling": {
+    "message": "Сервис ИИ требует оплаты. Проверьте баланс или лимит расходов по ключу API.",
+    "description": "HTTP 402 from the configured AI provider"
+  },
+  "lyrics_translation_aiNotFound": {
+    "message": "Не найден адрес сервиса или маршрут к модели. Проверьте URL API и полный ID модели.",
+    "description": "HTTP 404 from the configured AI provider"
+  },
+  "lyrics_translation_aiRateLimit": {
+    "message": "Слишком много запросов к ИИ. Повторите попытку позже.",
+    "description": "HTTP 429 from the AI endpoint"
+  },
+  "lyrics_translation_aiTimeout": {
+    "message": "Время ожидания перевода с ИИ истекло. Измените его в настройках перевода.",
+    "description": "AI request timeout"
+  },
+  "lyrics_translation_aiResponse": {
+    "message": "ИИ вернул некорректный перевод. Проверьте выбранную модель в настройках.",
+    "description": "Model response that cannot be mapped to lyric lines"
+  },
+  "lyrics_translation_aiConnection": {
+    "message": "Не удалось перевести текст с ИИ. Проверьте адрес API и модель в настройках.",
+    "description": "AI network error or unexpected HTTP response"
+  },
+  "options_translation_aiTemperature": {
+    "message": "Температура",
+    "description": "Optional sampling temperature for AI translation"
+  },
+  "options_translation_aiReasoning": {
+    "message": "Глубина рассуждений",
+    "description": "Optional reasoning effort for AI translation"
+  },
+  "options_translation_aiCompletionTokens": {
+    "message": "Лимит выходных токенов",
+    "description": "Optional maximum generation tokens, including reasoning when supported"
+  },
+  "options_translation_aiTimeout": {
+    "message": "Время ожидания (с)",
+    "description": "Time allowed per batch, measured between content updates when streaming"
+  },
+  "options_translation_aiStream": {
+    "message": "Потоковая передача",
+    "description": "Switch for live display of AI lyrics translations as they arrive"
+  },
+  "options_translation_aiStreamHint": {
+    "message": "Перевод появляется небольшими блоками во время воспроизведения. Время ожидания отсчитывается между обновлениями.",
+    "description": "Explanation of the streaming translation switch"
+  },
+  "options_translation_aiPrompt": {
+    "message": "Инструкция для перевода",
+    "description": "Label for the AI lyrics translation prompt options"
+  },
+  "options_translation_aiPromptOriginal": {
+    "message": "По умолчанию",
+    "description": "Default AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptEnhanced": {
+    "message": "Подробная",
+    "description": "Detailed AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptCustom": {
+    "message": "Своя",
+    "description": "Option to write your own AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptOriginalHint": {
+    "message": "Сохраняет краткость и естественность строк, образность, игру слов и повторы.",
+    "description": "Explanation of the default translation prompt"
+  },
+  "options_translation_aiPromptEnhancedHint": {
+    "message": "Определяет язык каждой строки, сохраняет междометия, импровизации и бэк-вокал. В многоязычных строках оставляет без изменений части на языке перевода.",
+    "description": "Explanation of the detailed translation prompt"
+  },
+  "options_translation_aiPromptHint": {
+    "message": "Напишите свои инструкции. Расширение добавит правила сопоставления перевода со строками оригинала.",
+    "description": "Explanation of the custom prompt and fixed line alignment rules"
+  },
+  "options_translation_aiPromptPreview": {
+    "message": "Показать инструкцию",
+    "description": "Expand to read the selected built-in translation prompt"
+  },
+  "options_translation_aiPromptRequired": {
+    "message": "Введите свою инструкцию или выберите встроенную.",
+    "description": "Shown when the custom translation prompt is empty"
+  },
+  "options_translation_aiParameterDefault": {
+    "message": "Как у поставщика",
+    "description": "Placeholder for an optional AI model parameter"
+  },
+  "options_translation_aiInvalidTemperature": {
+    "message": "Укажите температуру от 0 до 2 или оставьте поле пустым.",
+    "description": "Invalid AI sampling temperature"
+  },
+  "options_translation_aiInvalidReasoning": {
+    "message": "Для глубины рассуждений используйте латинские буквы, цифры, дефис или подчёркивание.",
+    "description": "Invalid AI reasoning effort identifier"
+  },
+  "options_translation_aiInvalidCompletionTokens": {
+    "message": "Укажите положительное целое число токенов или оставьте поле пустым.",
+    "description": "Invalid AI maximum completion token count"
+  },
+  "options_translation_aiInvalidTimeout": {
+    "message": "Укажите целое число секунд от 1 до $MAX$ или оставьте поле пустым.",
+    "description": "Invalid AI request timeout",
+    "placeholders": {
+      "max": { "content": "$1" }
+    }
+  },
+  "options_translation_aiCache": {
+    "message": "Кеш переводов ИИ",
+    "description": "Heading for local AI translation storage"
+  },
+  "options_translation_aiCacheStats": {
+    "message": "Блоков $COUNT$ / $LIMIT$ · После сжатия $SIZE$",
+    "description": "Cached AI translation batches and compressed payload size",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "limit": { "content": "$2" },
+      "size": { "content": "$3" }
+    }
+  },
+  "options_translation_aiCacheHint": {
+    "message": "Переводы хранятся в этом браузере без ограничения срока. Когда кеш заполнен, новый блок заменяет тот, которым дольше всего не пользовались.",
+    "description": "AI translation cache retention and eviction policy"
+  },
+  "options_translation_aiCacheStatsFailed": {
+    "message": "Размер кеша недоступен.",
+    "description": "Shown when the AI translation cache size cannot be read"
+  },
+  "options_translation_aiClearCache": {
+    "message": "Очистить кеш переводов ИИ",
+    "description": "Button that clears AI lyrics translations stored in the current browser"
+  },
+  "options_translation_aiCacheCleared": {
+    "message": "Кеш переводов ИИ очищен.",
+    "description": "Status shown after clearing AI translation cache"
+  },
+  "options_translation_aiCacheClearFailed": {
+    "message": "Не удалось очистить кеш переводов ИИ.",
+    "description": "Error shown when clearing the AI translation cache fails"
+  },
+  "lyrics_translation_aiParameters": {
+    "message": "Сервер ИИ отклонил запрос. Проверьте модель и дополнительные параметры в настройках.",
+    "description": "Error for a bad request from the configured AI endpoint"
+  },
   "options_language_translationLanguage": {
     "message": "Язык перевода",
     "description": "Translation language setting label"

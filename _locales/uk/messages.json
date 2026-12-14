@@ -383,6 +383,266 @@
     "message": "Переклад текстів пісень",
     "description": "Translate song lyrics setting label"
   },
+  "options_translation_engine": {
+    "message": "Сервіс перекладу",
+    "description": "Translation engine setting label"
+  },
+  "options_translation_engineBuiltin": {
+    "message": "Вбудований переклад",
+    "description": "Default translation engine"
+  },
+  "options_translation_current": {
+    "message": "Поточний сервіс",
+    "description": "Selected translation engine"
+  },
+  "options_translation_useBuiltin": {
+    "message": "Увімкнути вбудований переклад",
+    "description": "Switch back to the default translation engine"
+  },
+  "options_translation_disabledHint": {
+    "message": "Переклад текстів пісень вимкнено. Увімкніть його в мовних налаштуваннях розширення.",
+    "description": "Reminder for the separate lyrics translation switch"
+  },
+  "options_translation_advanced": {
+    "message": "Додаткові налаштування",
+    "description": "Disclosure for optional generation settings"
+  },
+  "options_translation_aiModelHint": {
+    "message": "Введіть ID моделі від постачальника",
+    "description": "Model identifier hint"
+  },
+  "options_translation_unsaved": {
+    "message": "Незбережені зміни",
+    "description": "Translation form has unsaved edits"
+  },
+  "options_translation_saving": {
+    "message": "Збереження…",
+    "description": "Translation settings save in progress"
+  },
+  "options_translation_savedNeedsAccess": {
+    "message": "Налаштування збережено. Щоб почати переклад, збережіть їх ще раз і дозвольте доступ до сервера.",
+    "description": "Saved credentials with pending host permission"
+  },
+  "options_translation_stale": {
+    "message": "Налаштування змінено в іншій вкладці. Оновіть сторінку перед збереженням.",
+    "description": "Concurrent settings update"
+  },
+  "options_translation_engineAi": {
+    "message": "ШІ (сумісний з OpenAI)",
+    "description": "Custom AI translation engine name"
+  },
+  "options_translation_engineSave": {
+    "message": "Зберегти й використовувати ШІ",
+    "description": "Button that saves the selected translation engine"
+  },
+  "options_translation_engineApplied": {
+    "message": "Налаштування перекладу збережено.",
+    "description": "Status after saving the translation engine"
+  },
+  "options_translation_engineSaveFailed": {
+    "message": "Не вдалося завантажити або застосувати налаштування сервісу перекладу.",
+    "description": "Translation settings storage error"
+  },
+  "options_translation_aiEndpoint": {
+    "message": "Базова URL-адреса або повна адреса API",
+    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+  },
+  "options_translation_aiModel": {
+    "message": "ID моделі",
+    "description": "Model ID on the user's AI endpoint"
+  },
+  "options_translation_aiKey": {
+    "message": "Ключ API",
+    "description": "AI provider credential field label"
+  },
+  "options_translation_aiKeyOptional": {
+    "message": "Для локальних сервісів необов’язково",
+    "description": "Placeholder for an optional API key"
+  },
+  "options_translation_aiKeyStored": {
+    "message": "Залиште порожнім, щоб використати збережений ключ",
+    "description": "Placeholder when the endpoint has a saved API key"
+  },
+  "options_translation_aiRemoveKey": {
+    "message": "Видалити збережений ключ",
+    "description": "Button that removes the stored API key"
+  },
+  "options_translation_aiKeyRemoved": {
+    "message": "Збережений ключ видалено.",
+    "description": "Status after removing the saved API key"
+  },
+  "options_translation_aiDisclosure": {
+    "message": "Під час перекладу за допомогою ШІ тексти пісень та інструкції надсилаються на вказану вище адресу. Ключ API зберігається на цьому пристрої й надсилається лише на цю адресу.",
+    "description": "Data disclosure shown before saving AI translation settings"
+  },
+  "options_translation_aiInvalidEndpoint": {
+    "message": "Введіть базову URL-адресу або повну адресу Chat Completions. Використовуйте HTTPS. HTTP дозволено лише для localhost і 127.0.0.1. Вилучіть облікові дані, параметри запиту й фрагменти адреси.",
+    "description": "Invalid custom endpoint URL"
+  },
+  "options_translation_aiModelRequired": {
+    "message": "Введіть ID моделі, яку використовує сервер.",
+    "description": "Missing AI model ID"
+  },
+  "options_translation_aiInvalidKey": {
+    "message": "Введіть дійсний ключ API без пробілів і розривів рядків.",
+    "description": "Invalid AI API key"
+  },
+  "options_translation_aiPermissionDenied": {
+    "message": "Дозвольте доступ до сервера ШІ в налаштуваннях перекладу.",
+    "description": "AI endpoint host access denied or revoked"
+  },
+  "lyrics_translation_aiLoading": {
+    "message": "ШІ перекладає текст пісні…",
+    "description": "Status shown while AI lyric translation is in progress"
+  },
+  "lyrics_translation_aiAuthentication": {
+    "message": "У перекладі за допомогою ШІ відмовлено. Перевірте ключ API й доступ до моделі в налаштуваннях.",
+    "description": "HTTP 401 or 403 from the AI endpoint"
+  },
+  "lyrics_translation_aiBilling": {
+    "message": "Сервіс ШІ вимагає оплати. Перевірте баланс або ліміт витрат за ключем API.",
+    "description": "HTTP 402 from the configured AI provider"
+  },
+  "lyrics_translation_aiNotFound": {
+    "message": "Не знайдено адресу сервісу або маршрут до моделі. Перевірте URL-адресу API й повний ID моделі.",
+    "description": "HTTP 404 from the configured AI provider"
+  },
+  "lyrics_translation_aiRateLimit": {
+    "message": "Забагато запитів до ШІ. Спробуйте пізніше.",
+    "description": "HTTP 429 from the AI endpoint"
+  },
+  "lyrics_translation_aiTimeout": {
+    "message": "Час очікування перекладу ШІ минув. Його можна змінити в налаштуваннях перекладу.",
+    "description": "AI request timeout"
+  },
+  "lyrics_translation_aiResponse": {
+    "message": "ШІ повернув некоректний переклад. Перевірте вибрану модель у налаштуваннях.",
+    "description": "Model response that cannot be mapped to lyric lines"
+  },
+  "lyrics_translation_aiConnection": {
+    "message": "Не вдалося перекласти текст за допомогою ШІ. Перевірте адресу API й модель у налаштуваннях.",
+    "description": "AI network error or unexpected HTTP response"
+  },
+  "options_translation_aiTemperature": {
+    "message": "Температура",
+    "description": "Optional sampling temperature for AI translation"
+  },
+  "options_translation_aiReasoning": {
+    "message": "Глибина міркувань",
+    "description": "Optional reasoning effort for AI translation"
+  },
+  "options_translation_aiCompletionTokens": {
+    "message": "Ліміт вихідних токенів",
+    "description": "Optional maximum generation tokens, including reasoning when supported"
+  },
+  "options_translation_aiTimeout": {
+    "message": "Час очікування (с)",
+    "description": "Time allowed per batch, measured between content updates when streaming"
+  },
+  "options_translation_aiStream": {
+    "message": "Потокове передавання",
+    "description": "Switch for live display of AI lyrics translations as they arrive"
+  },
+  "options_translation_aiStreamHint": {
+    "message": "Показує переклад невеликими блоками під час відтворення. Час очікування відлічується між оновленнями.",
+    "description": "Explanation of the streaming translation switch"
+  },
+  "options_translation_aiPrompt": {
+    "message": "Інструкція для перекладу",
+    "description": "Label for the AI lyrics translation prompt options"
+  },
+  "options_translation_aiPromptOriginal": {
+    "message": "Типова",
+    "description": "Default AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptEnhanced": {
+    "message": "Докладна",
+    "description": "Detailed AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptCustom": {
+    "message": "Власна",
+    "description": "Option to write your own AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptOriginalHint": {
+    "message": "Зберігає стислість і природність рядків, образність, гру слів і повтори.",
+    "description": "Explanation of the default translation prompt"
+  },
+  "options_translation_aiPromptEnhancedHint": {
+    "message": "Визначає мову кожного рядка, зберігає вигуки, імпровізації та бек-вокал. У багатомовних рядках залишає без змін частини мовою перекладу.",
+    "description": "Explanation of the detailed translation prompt"
+  },
+  "options_translation_aiPromptHint": {
+    "message": "Введіть свої інструкції. Розширення додасть правила зіставлення перекладу з рядками оригіналу.",
+    "description": "Explanation of the custom prompt and fixed line alignment rules"
+  },
+  "options_translation_aiPromptPreview": {
+    "message": "Переглянути інструкцію",
+    "description": "Expand to read the selected built-in translation prompt"
+  },
+  "options_translation_aiPromptRequired": {
+    "message": "Введіть власну інструкцію або виберіть вбудовану.",
+    "description": "Shown when the custom translation prompt is empty"
+  },
+  "options_translation_aiParameterDefault": {
+    "message": "Як у постачальника",
+    "description": "Placeholder for an optional AI model parameter"
+  },
+  "options_translation_aiInvalidTemperature": {
+    "message": "Вкажіть температуру від 0 до 2 або залиште поле порожнім.",
+    "description": "Invalid AI sampling temperature"
+  },
+  "options_translation_aiInvalidReasoning": {
+    "message": "Для глибини міркувань використовуйте латинські літери, цифри, дефіс або підкреслення.",
+    "description": "Invalid AI reasoning effort identifier"
+  },
+  "options_translation_aiInvalidCompletionTokens": {
+    "message": "Введіть додатне ціле число токенів або залиште поле порожнім.",
+    "description": "Invalid AI maximum completion token count"
+  },
+  "options_translation_aiInvalidTimeout": {
+    "message": "Введіть ціле число секунд від 1 до $MAX$ або залиште поле порожнім.",
+    "description": "Invalid AI request timeout",
+    "placeholders": {
+      "max": { "content": "$1" }
+    }
+  },
+  "options_translation_aiCache": {
+    "message": "Кеш перекладів ШІ",
+    "description": "Heading for local AI translation storage"
+  },
+  "options_translation_aiCacheStats": {
+    "message": "Блоків $COUNT$ / $LIMIT$ · Після стиснення $SIZE$",
+    "description": "Cached AI translation batches and compressed payload size",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "limit": { "content": "$2" },
+      "size": { "content": "$3" }
+    }
+  },
+  "options_translation_aiCacheHint": {
+    "message": "Переклади зберігаються в цьому браузері безстроково. Коли кеш заповнено, новий блок замінює той, яким найдовше не користувалися.",
+    "description": "AI translation cache retention and eviction policy"
+  },
+  "options_translation_aiCacheStatsFailed": {
+    "message": "Розмір кешу недоступний.",
+    "description": "Shown when the AI translation cache size cannot be read"
+  },
+  "options_translation_aiClearCache": {
+    "message": "Очистити кеш перекладів ШІ",
+    "description": "Button that clears AI lyrics translations stored in the current browser"
+  },
+  "options_translation_aiCacheCleared": {
+    "message": "Кеш перекладів ШІ очищено.",
+    "description": "Status shown after clearing AI translation cache"
+  },
+  "options_translation_aiCacheClearFailed": {
+    "message": "Не вдалося очистити кеш перекладів ШІ.",
+    "description": "Error shown when clearing the AI translation cache fails"
+  },
+  "lyrics_translation_aiParameters": {
+    "message": "Сервер ШІ відхилив запит. Перевірте модель і додаткові параметри в налаштуваннях.",
+    "description": "Error for a bad request from the configured AI endpoint"
+  },
   "options_language_translationLanguage": {
     "message": "Мова перекладу",
     "description": "Translation language setting label"

@@ -383,6 +383,266 @@
     "message": "가사 번역",
     "description": "Translate song lyrics setting label"
   },
+  "options_translation_engine": {
+    "message": "번역 엔진",
+    "description": "Translation engine setting label"
+  },
+  "options_translation_engineBuiltin": {
+    "message": "기본 번역",
+    "description": "Default translation engine"
+  },
+  "options_translation_current": {
+    "message": "현재 엔진",
+    "description": "Selected translation engine"
+  },
+  "options_translation_useBuiltin": {
+    "message": "기본 번역 사용",
+    "description": "Switch back to the default translation engine"
+  },
+  "options_translation_disabledHint": {
+    "message": "가사 번역이 꺼져 있습니다. 확장 프로그램의 언어 설정에서 켜세요.",
+    "description": "Reminder for the separate lyrics translation switch"
+  },
+  "options_translation_advanced": {
+    "message": "고급 설정",
+    "description": "Disclosure for optional generation settings"
+  },
+  "options_translation_aiModelHint": {
+    "message": "제공업체의 모델 ID 입력",
+    "description": "Model identifier hint"
+  },
+  "options_translation_unsaved": {
+    "message": "저장하지 않은 변경 사항",
+    "description": "Translation form has unsaved edits"
+  },
+  "options_translation_saving": {
+    "message": "저장 중…",
+    "description": "Translation settings save in progress"
+  },
+  "options_translation_savedNeedsAccess": {
+    "message": "설정을 저장했습니다. 번역을 시작하려면 다시 저장하고 엔드포인트 접근을 허용하세요.",
+    "description": "Saved credentials with pending host permission"
+  },
+  "options_translation_stale": {
+    "message": "다른 탭에서 설정이 변경되었습니다. 페이지를 새로고침한 후 다시 저장하세요.",
+    "description": "Concurrent settings update"
+  },
+  "options_translation_engineAi": {
+    "message": "AI(OpenAI 호환)",
+    "description": "Custom AI translation engine name"
+  },
+  "options_translation_engineSave": {
+    "message": "저장하고 AI 사용",
+    "description": "Button that saves the selected translation engine"
+  },
+  "options_translation_engineApplied": {
+    "message": "번역 설정을 저장했습니다.",
+    "description": "Status after saving the translation engine"
+  },
+  "options_translation_engineSaveFailed": {
+    "message": "번역 엔진 설정을 불러오거나 적용할 수 없습니다.",
+    "description": "Translation settings storage error"
+  },
+  "options_translation_aiEndpoint": {
+    "message": "API 기본 URL 또는 엔드포인트",
+    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+  },
+  "options_translation_aiModel": {
+    "message": "모델 ID",
+    "description": "Model ID on the user's AI endpoint"
+  },
+  "options_translation_aiKey": {
+    "message": "API 키",
+    "description": "AI provider credential field label"
+  },
+  "options_translation_aiKeyOptional": {
+    "message": "로컬 서비스는 생략 가능",
+    "description": "Placeholder for an optional API key"
+  },
+  "options_translation_aiKeyStored": {
+    "message": "비워 두면 저장된 키 사용",
+    "description": "Placeholder when the endpoint has a saved API key"
+  },
+  "options_translation_aiRemoveKey": {
+    "message": "저장된 키 삭제",
+    "description": "Button that removes the stored API key"
+  },
+  "options_translation_aiKeyRemoved": {
+    "message": "저장된 키를 삭제했습니다.",
+    "description": "Status after removing the saved API key"
+  },
+  "options_translation_aiDisclosure": {
+    "message": "AI 번역을 켜면 가사와 지시 사항이 위 엔드포인트로 전송됩니다. API 키는 이 기기에 저장되며 해당 엔드포인트에만 전송됩니다.",
+    "description": "Data disclosure shown before saving AI translation settings"
+  },
+  "options_translation_aiInvalidEndpoint": {
+    "message": "Chat Completions 기본 URL 또는 전체 엔드포인트를 입력하세요. HTTPS를 사용하세요. HTTP는 localhost 또는 127.0.0.1에서만 허용됩니다. 인증 정보, 쿼리 매개변수, 프래그먼트는 제외하세요.",
+    "description": "Invalid custom endpoint URL"
+  },
+  "options_translation_aiModelRequired": {
+    "message": "엔드포인트에서 사용하는 모델 ID를 입력하세요.",
+    "description": "Missing AI model ID"
+  },
+  "options_translation_aiInvalidKey": {
+    "message": "공백과 줄 바꿈이 없는 유효한 API 키를 입력하세요.",
+    "description": "Invalid AI API key"
+  },
+  "options_translation_aiPermissionDenied": {
+    "message": "번역 설정에서 AI 엔드포인트 접근을 허용하세요.",
+    "description": "AI endpoint host access denied or revoked"
+  },
+  "lyrics_translation_aiLoading": {
+    "message": "AI로 가사 번역 중…",
+    "description": "Status shown while AI lyric translation is in progress"
+  },
+  "lyrics_translation_aiAuthentication": {
+    "message": "AI 번역이 거부되었습니다. 설정에서 API 키와 모델 접근 권한을 확인하세요.",
+    "description": "HTTP 401 or 403 from the AI endpoint"
+  },
+  "lyrics_translation_aiBilling": {
+    "message": "AI 서비스 결제가 필요합니다. 잔액이나 API 키 지출 한도를 확인하세요.",
+    "description": "HTTP 402 from the configured AI provider"
+  },
+  "lyrics_translation_aiNotFound": {
+    "message": "엔드포인트나 모델 경로를 찾을 수 없습니다. API URL과 전체 모델 ID를 확인하세요.",
+    "description": "HTTP 404 from the configured AI provider"
+  },
+  "lyrics_translation_aiRateLimit": {
+    "message": "AI 요청 빈도 한도에 도달했습니다. 잠시 후 다시 시도하세요.",
+    "description": "HTTP 429 from the AI endpoint"
+  },
+  "lyrics_translation_aiTimeout": {
+    "message": "AI 번역 시간이 초과되었습니다. 번역 설정에서 제한 시간을 조정하세요.",
+    "description": "AI request timeout"
+  },
+  "lyrics_translation_aiResponse": {
+    "message": "AI가 잘못된 번역을 반환했습니다. 설정에서 선택한 모델을 확인하세요.",
+    "description": "Model response that cannot be mapped to lyric lines"
+  },
+  "lyrics_translation_aiConnection": {
+    "message": "AI 번역에 실패했습니다. 설정에서 API 엔드포인트와 모델을 확인하세요.",
+    "description": "AI network error or unexpected HTTP response"
+  },
+  "options_translation_aiTemperature": {
+    "message": "온도",
+    "description": "Optional sampling temperature for AI translation"
+  },
+  "options_translation_aiReasoning": {
+    "message": "추론 강도",
+    "description": "Optional reasoning effort for AI translation"
+  },
+  "options_translation_aiCompletionTokens": {
+    "message": "최대 생성 토큰 수",
+    "description": "Optional maximum generation tokens, including reasoning when supported"
+  },
+  "options_translation_aiTimeout": {
+    "message": "요청 제한 시간(초)",
+    "description": "Time allowed per batch, measured between content updates when streaming"
+  },
+  "options_translation_aiStream": {
+    "message": "스트리밍",
+    "description": "Switch for live display of AI lyrics translations as they arrive"
+  },
+  "options_translation_aiStreamHint": {
+    "message": "재생 중 번역을 조금씩 표시합니다. 제한 시간은 업데이트 사이의 대기 시간에 적용됩니다.",
+    "description": "Explanation of the streaming translation switch"
+  },
+  "options_translation_aiPrompt": {
+    "message": "번역 프롬프트",
+    "description": "Label for the AI lyrics translation prompt options"
+  },
+  "options_translation_aiPromptOriginal": {
+    "message": "기본값",
+    "description": "Default AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptEnhanced": {
+    "message": "세밀하게",
+    "description": "Detailed AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptCustom": {
+    "message": "사용자 지정",
+    "description": "Option to write your own AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptOriginalHint": {
+    "message": "심상과 말장난, 반복을 살리면서 짧고 자연스럽게 번역합니다.",
+    "description": "Explanation of the default translation prompt"
+  },
+  "options_translation_aiPromptEnhancedHint": {
+    "message": "줄마다 언어를 감지하고 감탄사, 애드리브, 코러스를 살립니다. 여러 언어가 섞인 줄에서는 이미 대상 언어로 된 부분을 유지합니다.",
+    "description": "Explanation of the detailed translation prompt"
+  },
+  "options_translation_aiPromptHint": {
+    "message": "번역 지시 사항을 입력하세요. 확장 프로그램이 가사와 번역을 줄별로 맞추는 규칙을 추가합니다.",
+    "description": "Explanation of the custom prompt and fixed line alignment rules"
+  },
+  "options_translation_aiPromptPreview": {
+    "message": "프롬프트 보기",
+    "description": "Expand to read the selected built-in translation prompt"
+  },
+  "options_translation_aiPromptRequired": {
+    "message": "프롬프트를 직접 입력하거나 기본 프롬프트를 선택하세요.",
+    "description": "Shown when the custom translation prompt is empty"
+  },
+  "options_translation_aiParameterDefault": {
+    "message": "제공업체 기본값",
+    "description": "Placeholder for an optional AI model parameter"
+  },
+  "options_translation_aiInvalidTemperature": {
+    "message": "온도는 0~2 사이로 입력하거나 비워 두세요.",
+    "description": "Invalid AI sampling temperature"
+  },
+  "options_translation_aiInvalidReasoning": {
+    "message": "추론 강도에는 영문자, 숫자, 하이픈, 밑줄만 사용하세요.",
+    "description": "Invalid AI reasoning effort identifier"
+  },
+  "options_translation_aiInvalidCompletionTokens": {
+    "message": "최대 생성 토큰 수는 양의 정수로 입력하거나 비워 두세요.",
+    "description": "Invalid AI maximum completion token count"
+  },
+  "options_translation_aiInvalidTimeout": {
+    "message": "1~$MAX$ 사이의 정수로 초를 입력하거나 비워 두세요.",
+    "description": "Invalid AI request timeout",
+    "placeholders": {
+      "max": { "content": "$1" }
+    }
+  },
+  "options_translation_aiCache": {
+    "message": "AI 번역 캐시",
+    "description": "Heading for local AI translation storage"
+  },
+  "options_translation_aiCacheStats": {
+    "message": "$COUNT$ / $LIMIT$개 배치 사용 중 · 압축 후 $SIZE$",
+    "description": "Cached AI translation batches and compressed payload size",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "limit": { "content": "$2" },
+      "size": { "content": "$3" }
+    }
+  },
+  "options_translation_aiCacheHint": {
+    "message": "번역은 이 브라우저에 기한 없이 저장됩니다. 캐시가 가득 차면 사용한 지 가장 오래된 배치부터 교체합니다.",
+    "description": "AI translation cache retention and eviction policy"
+  },
+  "options_translation_aiCacheStatsFailed": {
+    "message": "캐시 사용량을 확인할 수 없습니다.",
+    "description": "Shown when the AI translation cache size cannot be read"
+  },
+  "options_translation_aiClearCache": {
+    "message": "AI 번역 캐시 비우기",
+    "description": "Button that clears AI lyrics translations stored in the current browser"
+  },
+  "options_translation_aiCacheCleared": {
+    "message": "AI 번역 캐시를 비웠습니다.",
+    "description": "Status shown after clearing AI translation cache"
+  },
+  "options_translation_aiCacheClearFailed": {
+    "message": "AI 번역 캐시를 비울 수 없습니다.",
+    "description": "Error shown when clearing the AI translation cache fails"
+  },
+  "lyrics_translation_aiParameters": {
+    "message": "AI 요청이 거부되었습니다. 설정에서 모델과 선택 매개변수를 확인하세요.",
+    "description": "Error for a bad request from the configured AI endpoint"
+  },
   "options_language_translationLanguage": {
     "message": "번역 언어",
     "description": "Translation language setting label"

@@ -383,6 +383,266 @@
     "message": "Translate song lyrics",
     "description": "Translate song lyrics setting label"
   },
+  "options_translation_engine": {
+    "message": "Překladač",
+    "description": "Translation engine setting label"
+  },
+  "options_translation_engineBuiltin": {
+    "message": "Vestavěný překlad",
+    "description": "Default translation engine"
+  },
+  "options_translation_current": {
+    "message": "Aktivní překladač",
+    "description": "Selected translation engine"
+  },
+  "options_translation_useBuiltin": {
+    "message": "Použít vestavěný překlad",
+    "description": "Switch back to the default translation engine"
+  },
+  "options_translation_disabledHint": {
+    "message": "Překlad textů písní je vypnutý. Zapněte ho v nastavení jazyka rozšíření.",
+    "description": "Reminder for the separate lyrics translation switch"
+  },
+  "options_translation_advanced": {
+    "message": "Pokročilá nastavení",
+    "description": "Disclosure for optional generation settings"
+  },
+  "options_translation_aiModelHint": {
+    "message": "Zadejte ID modelu od poskytovatele",
+    "description": "Model identifier hint"
+  },
+  "options_translation_unsaved": {
+    "message": "Neuložené změny",
+    "description": "Translation form has unsaved edits"
+  },
+  "options_translation_saving": {
+    "message": "Ukládání…",
+    "description": "Translation settings save in progress"
+  },
+  "options_translation_savedNeedsAccess": {
+    "message": "Nastavení uloženo. Pro zahájení překladu ho uložte znovu a povolte přístup ke koncovému bodu.",
+    "description": "Saved credentials with pending host permission"
+  },
+  "options_translation_stale": {
+    "message": "Nastavení se změnilo na jiné kartě. Před uložením stránku načtěte znovu.",
+    "description": "Concurrent settings update"
+  },
+  "options_translation_engineAi": {
+    "message": "AI (kompatibilní s OpenAI)",
+    "description": "Custom AI translation engine name"
+  },
+  "options_translation_engineSave": {
+    "message": "Uložit a používat AI",
+    "description": "Button that saves the selected translation engine"
+  },
+  "options_translation_engineApplied": {
+    "message": "Nastavení překladu uloženo.",
+    "description": "Status after saving the translation engine"
+  },
+  "options_translation_engineSaveFailed": {
+    "message": "Nastavení překladače nelze načíst nebo použít.",
+    "description": "Translation settings storage error"
+  },
+  "options_translation_aiEndpoint": {
+    "message": "Základní URL nebo koncový bod API",
+    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+  },
+  "options_translation_aiModel": {
+    "message": "ID modelu",
+    "description": "Model ID on the user's AI endpoint"
+  },
+  "options_translation_aiKey": {
+    "message": "Klíč API",
+    "description": "AI provider credential field label"
+  },
+  "options_translation_aiKeyOptional": {
+    "message": "U místních služeb nepovinné",
+    "description": "Placeholder for an optional API key"
+  },
+  "options_translation_aiKeyStored": {
+    "message": "Pro použití uloženého klíče nechte prázdné",
+    "description": "Placeholder when the endpoint has a saved API key"
+  },
+  "options_translation_aiRemoveKey": {
+    "message": "Odebrat uložený klíč",
+    "description": "Button that removes the stored API key"
+  },
+  "options_translation_aiKeyRemoved": {
+    "message": "Uložený klíč byl odebrán.",
+    "description": "Status after removing the saved API key"
+  },
+  "options_translation_aiDisclosure": {
+    "message": "Překlad pomocí AI odesílá texty a pokyny na uvedenou adresu. Klíč API se ukládá v tomto zařízení a odesílá se jen na tuto adresu.",
+    "description": "Data disclosure shown before saving AI translation settings"
+  },
+  "options_translation_aiInvalidEndpoint": {
+    "message": "Zadejte základní URL nebo celý koncový bod Chat Completions. Použijte HTTPS, pro localhost nebo 127.0.0.1 lze použít HTTP. Vynechte přihlašovací údaje, parametry dotazu a fragmenty.",
+    "description": "Invalid custom endpoint URL"
+  },
+  "options_translation_aiModelRequired": {
+    "message": "Zadejte ID modelu používaného koncovým bodem.",
+    "description": "Missing AI model ID"
+  },
+  "options_translation_aiInvalidKey": {
+    "message": "Zadejte platný klíč API bez mezer a zalomení řádků.",
+    "description": "Invalid AI API key"
+  },
+  "options_translation_aiPermissionDenied": {
+    "message": "V nastavení překladu povolte přístup ke koncovému bodu AI.",
+    "description": "AI endpoint host access denied or revoked"
+  },
+  "lyrics_translation_aiLoading": {
+    "message": "Překládám text pomocí AI…",
+    "description": "Status shown while AI lyric translation is in progress"
+  },
+  "lyrics_translation_aiAuthentication": {
+    "message": "Překlad pomocí AI byl zamítnut. Zkontrolujte v nastavení klíč API a přístup k modelu.",
+    "description": "HTTP 401 or 403 from the AI endpoint"
+  },
+  "lyrics_translation_aiBilling": {
+    "message": "Poskytovatel AI vyžaduje platbu. Zkontrolujte kredit nebo limit útraty klíče API.",
+    "description": "HTTP 402 from the configured AI provider"
+  },
+  "lyrics_translation_aiNotFound": {
+    "message": "Koncový bod nebo cesta k modelu nenalezeny. Zkontrolujte URL API a celé ID modelu.",
+    "description": "HTTP 404 from the configured AI provider"
+  },
+  "lyrics_translation_aiRateLimit": {
+    "message": "Příliš mnoho požadavků na AI. Zkuste to později.",
+    "description": "HTTP 429 from the AI endpoint"
+  },
+  "lyrics_translation_aiTimeout": {
+    "message": "Vypršel časový limit překladu pomocí AI. Můžete ho upravit v nastavení překladu.",
+    "description": "AI request timeout"
+  },
+  "lyrics_translation_aiResponse": {
+    "message": "AI vrátila neplatný překlad. Zkontrolujte vybraný model v nastavení.",
+    "description": "Model response that cannot be mapped to lyric lines"
+  },
+  "lyrics_translation_aiConnection": {
+    "message": "Překlad pomocí AI selhal. V nastavení zkontrolujte koncový bod API a model.",
+    "description": "AI network error or unexpected HTTP response"
+  },
+  "options_translation_aiTemperature": {
+    "message": "Teplota",
+    "description": "Optional sampling temperature for AI translation"
+  },
+  "options_translation_aiReasoning": {
+    "message": "Intenzita uvažování",
+    "description": "Optional reasoning effort for AI translation"
+  },
+  "options_translation_aiCompletionTokens": {
+    "message": "Maximum výstupních tokenů",
+    "description": "Optional maximum generation tokens, including reasoning when supported"
+  },
+  "options_translation_aiTimeout": {
+    "message": "Časový limit požadavku (s)",
+    "description": "Time allowed per batch, measured between content updates when streaming"
+  },
+  "options_translation_aiStream": {
+    "message": "Průběžné zobrazení",
+    "description": "Switch for live display of AI lyrics translations as they arrive"
+  },
+  "options_translation_aiStreamHint": {
+    "message": "Během přehrávání zobrazuje překlad po malých dávkách. Časový limit platí mezi aktualizacemi.",
+    "description": "Explanation of the streaming translation switch"
+  },
+  "options_translation_aiPrompt": {
+    "message": "Pokyny k překladu",
+    "description": "Label for the AI lyrics translation prompt options"
+  },
+  "options_translation_aiPromptOriginal": {
+    "message": "Výchozí",
+    "description": "Default AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptEnhanced": {
+    "message": "Podrobné",
+    "description": "Detailed AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptCustom": {
+    "message": "Vlastní",
+    "description": "Option to write your own AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptOriginalHint": {
+    "message": "Zachová krátké a přirozené verše, obraznost, slovní hříčky i opakování.",
+    "description": "Explanation of the default translation prompt"
+  },
+  "options_translation_aiPromptEnhancedHint": {
+    "message": "Rozpozná jazyk každého řádku a zachová citoslovce, improvizace i doprovodné vokály. U vícejazyčných řádků ponechá části v cílovém jazyce beze změny.",
+    "description": "Explanation of the detailed translation prompt"
+  },
+  "options_translation_aiPromptHint": {
+    "message": "Napište vlastní pokyny. Rozšíření přidá pravidla pro přiřazení překladu k řádkům.",
+    "description": "Explanation of the custom prompt and fixed line alignment rules"
+  },
+  "options_translation_aiPromptPreview": {
+    "message": "Zobrazit pokyny",
+    "description": "Expand to read the selected built-in translation prompt"
+  },
+  "options_translation_aiPromptRequired": {
+    "message": "Napište vlastní pokyny nebo vyberte předvolbu.",
+    "description": "Shown when the custom translation prompt is empty"
+  },
+  "options_translation_aiParameterDefault": {
+    "message": "Výchozí hodnota poskytovatele",
+    "description": "Placeholder for an optional AI model parameter"
+  },
+  "options_translation_aiInvalidTemperature": {
+    "message": "Zadejte teplotu od 0 do 2 nebo pole nechte prázdné.",
+    "description": "Invalid AI sampling temperature"
+  },
+  "options_translation_aiInvalidReasoning": {
+    "message": "Pro intenzitu uvažování použijte písmena, číslice, spojovníky nebo podtržítka.",
+    "description": "Invalid AI reasoning effort identifier"
+  },
+  "options_translation_aiInvalidCompletionTokens": {
+    "message": "Zadejte kladný celý počet tokenů nebo pole nechte prázdné.",
+    "description": "Invalid AI maximum completion token count"
+  },
+  "options_translation_aiInvalidTimeout": {
+    "message": "Zadejte celý počet sekund od 1 do $MAX$ nebo pole nechte prázdné.",
+    "description": "Invalid AI request timeout",
+    "placeholders": {
+      "max": { "content": "$1" }
+    }
+  },
+  "options_translation_aiCache": {
+    "message": "Mezipaměť překladů AI",
+    "description": "Heading for local AI translation storage"
+  },
+  "options_translation_aiCacheStats": {
+    "message": "Dávky $COUNT$ / $LIMIT$ · Po kompresi $SIZE$",
+    "description": "Cached AI translation batches and compressed payload size",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "limit": { "content": "$2" },
+      "size": { "content": "$3" }
+    }
+  },
+  "options_translation_aiCacheHint": {
+    "message": "Překlady se v tomto prohlížeči ukládají bez časového omezení. Po zaplnění mezipaměti nahradí nová dávka tu nejdéle nepoužitou.",
+    "description": "AI translation cache retention and eviction policy"
+  },
+  "options_translation_aiCacheStatsFailed": {
+    "message": "Využití mezipaměti není dostupné.",
+    "description": "Shown when the AI translation cache size cannot be read"
+  },
+  "options_translation_aiClearCache": {
+    "message": "Vymazat mezipaměť překladů AI",
+    "description": "Button that clears AI lyrics translations stored in the current browser"
+  },
+  "options_translation_aiCacheCleared": {
+    "message": "Mezipaměť překladů AI vymazána.",
+    "description": "Status shown after clearing AI translation cache"
+  },
+  "options_translation_aiCacheClearFailed": {
+    "message": "Mezipaměť překladů AI nelze vymazat.",
+    "description": "Error shown when clearing the AI translation cache fails"
+  },
+  "lyrics_translation_aiParameters": {
+    "message": "AI požadavek odmítla. V nastavení zkontrolujte model a volitelné parametry.",
+    "description": "Error for a bad request from the configured AI endpoint"
+  },
   "options_language_translationLanguage": {
     "message": "Translation language",
     "description": "Translation language setting label"

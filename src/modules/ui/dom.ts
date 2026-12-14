@@ -1236,6 +1236,8 @@ function createFooter(
 }
 
 let loaderStateTimeout: number | undefined;
+let cancelProgress: (() => void) | undefined;
+const NOTICE_DURATION_MS = 3000;
 
 type LoaderState = "full-loader" | "small-loader" | "showing-message" | "exiting" | "exiting-message" | "hidden";
 
@@ -1245,7 +1247,8 @@ function setLoaderState(state: LoaderState, text?: string): void {
 
   loader.setAttribute("state", state);
   if (text !== undefined) {
-    loader.style.setProperty("--blyrics-loader-text", `"${text}"`);
+    loader.style.setProperty("--blyrics-loader-text", JSON.stringify(text));
+    loader.setAttribute("aria-label", text);
   }
 }
 
@@ -1256,13 +1259,17 @@ export function renderLoader(small = false): void {
   if (isAdPlaying()) {
     return;
   }
+  cancelProgress?.();
   closeSourceMenu();
   closeEditorCredit();
   setDockSuppression("loading", true);
   if (!small) {
     cleanup();
   }
+  displayLoader(small ? "small-loader" : "full-loader", t(small ? "lyrics_stillSearching" : "lyrics_searching"));
+}
 
+function displayLoader(state: LoaderState, text: string): void {
   try {
     const tabRenderer = document.querySelector(TAB_RENDERER_SELECTOR) as HTMLElement;
     let loaderWrapper = document.getElementById(LYRICS_LOADER_ID);
@@ -1283,14 +1290,43 @@ export function renderLoader(small = false): void {
 
     loaderWrapper.hidden = false;
 
-    if (small) {
-      setLoaderState("small-loader", t("lyrics_stillSearching"));
-    } else {
-      setLoaderState("full-loader", t("lyrics_searching"));
-    }
+    loaderWrapper.setAttribute("role", "status");
+    setLoaderState(state, text);
   } catch (err) {
     logCore(err);
   }
+}
+
+export function showLyricsMessage(message: string): void {
+  if (isAdPlaying()) return;
+  displayLoader("showing-message", message);
+  loaderStateTimeout = window.setTimeout(() => flushLoader(), NOTICE_DURATION_MS);
+}
+
+/** Use the lyrics loader without taking the dock or manual scrolling away from a playing song. */
+export function showLyricsProgress(text: string, signal: AbortSignal): () => void {
+  cancelProgress?.();
+  let visible = false;
+  const hasNotice = document.getElementById(LYRICS_LOADER_ID)?.getAttribute("state") === "showing-message";
+  const timer = window.setTimeout(
+    () => {
+      if (isAdPlaying() || signal.aborted) return;
+      displayLoader("small-loader", text);
+      visible = true;
+    },
+    hasNotice ? NOTICE_DURATION_MS : 350
+  );
+
+  function finish() {
+    if (cancelProgress !== finish) return;
+    cancelProgress = undefined;
+    signal.removeEventListener("abort", finish);
+    clearTimeout(timer);
+    if (visible) flushLoader();
+  }
+  cancelProgress = finish;
+  signal.addEventListener("abort", finish, { once: true });
+  return finish;
 }
 
 /**
@@ -1319,11 +1355,7 @@ export function flushLoader(showNoSyncAvailable = false): void {
     };
 
     if (showNoSyncAvailable) {
-      setLoaderState("showing-message", t("lyrics_noSyncedLyrics"));
-
-      loaderStateTimeout = window.setTimeout(() => {
-        performExit(true);
-      }, 3000);
+      showLyricsMessage(t("lyrics_noSyncedLyrics"));
     } else {
       // Lyrics were found, flush immediately to allow lyrics to animate in
       // simultaneously with the loader animating out
@@ -1344,7 +1376,7 @@ export function isLoaderActive(): boolean {
     const loaderWrapper = document.getElementById(LYRICS_LOADER_ID);
     if (loaderWrapper) {
       const state = loaderWrapper.getAttribute("state");
-      return state !== "hidden" && state !== null;
+      return !cancelProgress && state !== "hidden" && state !== null;
     }
   } catch (err) {
     logCore(err);
@@ -1680,6 +1712,7 @@ export async function injectHeadTags(): Promise<void> {
  * @param keepView - Leaves the lyric view standing for lyrics about to be swapped into it.
  */
 export function cleanup(keepView = false): void {
+  cancelProgress?.();
   // The side panel's view only, even though on Chromium the floating window's is in the same
   // registry: clearing it from here would go around its own renderer and leave the container it
   // built standing in the floating document. It drops the song off the publish this function ends

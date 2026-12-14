@@ -73,7 +73,7 @@ function signatureOf(decorations: LyricDecorations): string {
   return signature;
 }
 
-function publishKaraokeLyrics(): void {
+function publishKaraokeLyrics(changedDecorations?: LyricDecorations): void {
   const source = AppState.parsedLyrics;
   const lyricData = AppState.lyricData;
   if (!source || !lyricData || lyricData.isProvisional || lyricData.syncType === "none") {
@@ -107,10 +107,16 @@ function publishKaraokeLyrics(): void {
     stage.setLanguage(view.language);
   }
 
+  if (changedDecorations && !rebuilt) {
+    decorationSignature = "";
+    stage.applyDecorations(changedDecorations);
+    return;
+  }
+
   const signature = signatureOf(view.decorations);
   if (!rebuilt && signature === decorationSignature) return;
   decorationSignature = signature;
-  stage.applyDecorations(view.decorations, retickKaraoke);
+  stage.applyDecorations(view.decorations);
 }
 
 // -- Ticking --------------------------
@@ -150,10 +156,10 @@ function refitPlayerPanel(): void {
   }, PANEL_SETTLE_MS);
 }
 
-export function syncKaraoke(): void {
+export function syncKaraoke(decorations?: LyricDecorations): void {
   const active = syncKaraokeAttribute();
 
-  if (active) publishKaraokeLyrics();
+  if (active) publishKaraokeLyrics(decorations);
   else if (!AppState.parsedLyrics && builtFrom !== null) clearKaraokeLyrics();
   stage.setVisible(active, relayoutKaraoke);
 

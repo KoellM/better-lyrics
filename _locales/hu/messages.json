@@ -383,6 +383,266 @@
     "message": "Dalszövegek fordítása",
     "description": "Translate song lyrics setting label"
   },
+  "options_translation_engine": {
+    "message": "Fordítómotor",
+    "description": "Translation engine setting label"
+  },
+  "options_translation_engineBuiltin": {
+    "message": "Beépített fordító",
+    "description": "Default translation engine"
+  },
+  "options_translation_current": {
+    "message": "Aktív motor",
+    "description": "Selected translation engine"
+  },
+  "options_translation_useBuiltin": {
+    "message": "Beépített fordító használata",
+    "description": "Switch back to the default translation engine"
+  },
+  "options_translation_disabledHint": {
+    "message": "A dalszövegfordítás ki van kapcsolva. Kapcsold be a bővítmény nyelvi beállításaiban.",
+    "description": "Reminder for the separate lyrics translation switch"
+  },
+  "options_translation_advanced": {
+    "message": "Speciális beállítások",
+    "description": "Disclosure for optional generation settings"
+  },
+  "options_translation_aiModelHint": {
+    "message": "Add meg a szolgáltató modellazonosítóját",
+    "description": "Model identifier hint"
+  },
+  "options_translation_unsaved": {
+    "message": "Nem mentett változtatások",
+    "description": "Translation form has unsaved edits"
+  },
+  "options_translation_saving": {
+    "message": "Mentés…",
+    "description": "Translation settings save in progress"
+  },
+  "options_translation_savedNeedsAccess": {
+    "message": "Beállítások mentve. A fordításhoz ments újra, és engedélyezd a végpont elérését.",
+    "description": "Saved credentials with pending host permission"
+  },
+  "options_translation_stale": {
+    "message": "Egy másik lapon módosultak a beállítások. Mentés előtt töltsd újra az oldalt.",
+    "description": "Concurrent settings update"
+  },
+  "options_translation_engineAi": {
+    "message": "MI (OpenAI-kompatibilis)",
+    "description": "Custom AI translation engine name"
+  },
+  "options_translation_engineSave": {
+    "message": "Mentés és MI használata",
+    "description": "Button that saves the selected translation engine"
+  },
+  "options_translation_engineApplied": {
+    "message": "Fordítási beállítások mentve.",
+    "description": "Status after saving the translation engine"
+  },
+  "options_translation_engineSaveFailed": {
+    "message": "A fordítómotor beállításait nem sikerült betölteni vagy alkalmazni.",
+    "description": "Translation settings storage error"
+  },
+  "options_translation_aiEndpoint": {
+    "message": "API alap-URL vagy végpont",
+    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+  },
+  "options_translation_aiModel": {
+    "message": "Modellazonosító",
+    "description": "Model ID on the user's AI endpoint"
+  },
+  "options_translation_aiKey": {
+    "message": "API-kulcs",
+    "description": "AI provider credential field label"
+  },
+  "options_translation_aiKeyOptional": {
+    "message": "Helyi szolgáltatásnál nem kötelező",
+    "description": "Placeholder for an optional API key"
+  },
+  "options_translation_aiKeyStored": {
+    "message": "A mentett kulcshoz hagyd üresen",
+    "description": "Placeholder when the endpoint has a saved API key"
+  },
+  "options_translation_aiRemoveKey": {
+    "message": "Mentett kulcs törlése",
+    "description": "Button that removes the stored API key"
+  },
+  "options_translation_aiKeyRemoved": {
+    "message": "Mentett kulcs törölve.",
+    "description": "Status after removing the saved API key"
+  },
+  "options_translation_aiDisclosure": {
+    "message": "Az MI-fordító a fenti végpontra küldi a dalszöveget és az utasításaidat. Az API-kulcs ezen az eszközön marad, és csak erre a végpontra jut el.",
+    "description": "Data disclosure shown before saving AI translation settings"
+  },
+  "options_translation_aiInvalidEndpoint": {
+    "message": "Add meg a Chat Completions alap-URL-jét vagy teljes végpontját. Használj HTTPS-t, HTTP-t csak localhost vagy 127.0.0.1 esetén. Hagyd ki a hitelesítési adatokat, lekérdezési paramétereket és URL-töredékeket.",
+    "description": "Invalid custom endpoint URL"
+  },
+  "options_translation_aiModelRequired": {
+    "message": "Add meg a végpont által használt modell azonosítóját.",
+    "description": "Missing AI model ID"
+  },
+  "options_translation_aiInvalidKey": {
+    "message": "Érvényes API-kulcsot adj meg szóköz és sortörés nélkül.",
+    "description": "Invalid AI API key"
+  },
+  "options_translation_aiPermissionDenied": {
+    "message": "A fordítási beállításokban engedélyezd az MI-végpont elérését.",
+    "description": "AI endpoint host access denied or revoked"
+  },
+  "lyrics_translation_aiLoading": {
+    "message": "Dalszöveg fordítása MI-vel…",
+    "description": "Status shown while AI lyric translation is in progress"
+  },
+  "lyrics_translation_aiAuthentication": {
+    "message": "Az MI-fordítás megtagadva. Ellenőrizd az API-kulcsot és a modell elérhetőségét a beállításokban.",
+    "description": "HTTP 401 or 403 from the AI endpoint"
+  },
+  "lyrics_translation_aiBilling": {
+    "message": "Az MI-szolgáltató fizetést kér. Ellenőrizd az egyenleget vagy az API-kulcs költési korlátját.",
+    "description": "HTTP 402 from the configured AI provider"
+  },
+  "lyrics_translation_aiNotFound": {
+    "message": "A végpont vagy a modell útvonala nem található. Ellenőrizd az API URL-jét és a teljes modellazonosítót.",
+    "description": "HTTP 404 from the configured AI provider"
+  },
+  "lyrics_translation_aiRateLimit": {
+    "message": "Túl sok MI-kérés. Próbáld újra később.",
+    "description": "HTTP 429 from the AI endpoint"
+  },
+  "lyrics_translation_aiTimeout": {
+    "message": "Lejárt az MI-fordítás időkorlátja. A fordítási beállításokban módosíthatod.",
+    "description": "AI request timeout"
+  },
+  "lyrics_translation_aiResponse": {
+    "message": "Az MI érvénytelen fordítást adott. Ellenőrizd a kiválasztott modellt a beállításokban.",
+    "description": "Model response that cannot be mapped to lyric lines"
+  },
+  "lyrics_translation_aiConnection": {
+    "message": "Sikertelen MI-fordítás. Ellenőrizd az API-végpontot és a modellt a beállításokban.",
+    "description": "AI network error or unexpected HTTP response"
+  },
+  "options_translation_aiTemperature": {
+    "message": "Hőmérséklet",
+    "description": "Optional sampling temperature for AI translation"
+  },
+  "options_translation_aiReasoning": {
+    "message": "Gondolkodási szint",
+    "description": "Optional reasoning effort for AI translation"
+  },
+  "options_translation_aiCompletionTokens": {
+    "message": "Kimeneti tokenek korlátja",
+    "description": "Optional maximum generation tokens, including reasoning when supported"
+  },
+  "options_translation_aiTimeout": {
+    "message": "Kérés időkorlátja (mp)",
+    "description": "Time allowed per batch, measured between content updates when streaming"
+  },
+  "options_translation_aiStream": {
+    "message": "Folyamatos átvitel",
+    "description": "Switch for live display of AI lyrics translations as they arrive"
+  },
+  "options_translation_aiStreamHint": {
+    "message": "Lejátszás közben kis adagokban jelenik meg a fordítás. Az időkorlát a frissítések között eltelt időre vonatkozik.",
+    "description": "Explanation of the streaming translation switch"
+  },
+  "options_translation_aiPrompt": {
+    "message": "Fordítási utasítás",
+    "description": "Label for the AI lyrics translation prompt options"
+  },
+  "options_translation_aiPromptOriginal": {
+    "message": "Alapértelmezett",
+    "description": "Default AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptEnhanced": {
+    "message": "Részletes",
+    "description": "Detailed AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptCustom": {
+    "message": "Egyéni",
+    "description": "Option to write your own AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptOriginalHint": {
+    "message": "Rövid, természetes sorokban őrzi meg a képeket, szójátékokat és ismétléseket.",
+    "description": "Explanation of the default translation prompt"
+  },
+  "options_translation_aiPromptEnhancedHint": {
+    "message": "Soronként felismeri a nyelvet, megőrzi az indulatszavakat, rögtönzéseket és háttérvokálokat. Többnyelvű sorokban a célnyelvi részeket változatlanul hagyja.",
+    "description": "Explanation of the detailed translation prompt"
+  },
+  "options_translation_aiPromptHint": {
+    "message": "Írd meg az utasításaidat. A bővítmény hozzáadja a sorok párosításának szabályait.",
+    "description": "Explanation of the custom prompt and fixed line alignment rules"
+  },
+  "options_translation_aiPromptPreview": {
+    "message": "Utasítás megtekintése",
+    "description": "Expand to read the selected built-in translation prompt"
+  },
+  "options_translation_aiPromptRequired": {
+    "message": "Írj saját utasítást vagy válassz beépítettet.",
+    "description": "Shown when the custom translation prompt is empty"
+  },
+  "options_translation_aiParameterDefault": {
+    "message": "Szolgáltatói alapérték",
+    "description": "Placeholder for an optional AI model parameter"
+  },
+  "options_translation_aiInvalidTemperature": {
+    "message": "Adj meg 0 és 2 közötti hőmérsékletet vagy hagyd üresen.",
+    "description": "Invalid AI sampling temperature"
+  },
+  "options_translation_aiInvalidReasoning": {
+    "message": "A gondolkodási szinthez betűt, számot, kötőjelet vagy aláhúzást használj.",
+    "description": "Invalid AI reasoning effort identifier"
+  },
+  "options_translation_aiInvalidCompletionTokens": {
+    "message": "A tokenkorláthoz pozitív egész számot adj meg vagy hagyd üresen.",
+    "description": "Invalid AI maximum completion token count"
+  },
+  "options_translation_aiInvalidTimeout": {
+    "message": "Adj meg 1 és $MAX$ közötti egész másodpercet vagy hagyd üresen.",
+    "description": "Invalid AI request timeout",
+    "placeholders": {
+      "max": { "content": "$1" }
+    }
+  },
+  "options_translation_aiCache": {
+    "message": "MI-fordítások gyorsítótára",
+    "description": "Heading for local AI translation storage"
+  },
+  "options_translation_aiCacheStats": {
+    "message": "$COUNT$ / $LIMIT$ adag · Tömörítve $SIZE$",
+    "description": "Cached AI translation batches and compressed payload size",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "limit": { "content": "$2" },
+      "size": { "content": "$3" }
+    }
+  },
+  "options_translation_aiCacheHint": {
+    "message": "A fordítások lejárat nélkül maradnak a böngészőben. Ha megtelik a gyorsítótár, az új adag a legrégebben használtat váltja fel.",
+    "description": "AI translation cache retention and eviction policy"
+  },
+  "options_translation_aiCacheStatsFailed": {
+    "message": "A tárhasználat nem érhető el.",
+    "description": "Shown when the AI translation cache size cannot be read"
+  },
+  "options_translation_aiClearCache": {
+    "message": "MI-fordítások gyorsítótárának ürítése",
+    "description": "Button that clears AI lyrics translations stored in the current browser"
+  },
+  "options_translation_aiCacheCleared": {
+    "message": "Az MI-fordítások gyorsítótára kiürült.",
+    "description": "Status shown after clearing AI translation cache"
+  },
+  "options_translation_aiCacheClearFailed": {
+    "message": "Nem sikerült kiüríteni az MI-fordítások gyorsítótárát.",
+    "description": "Error shown when clearing the AI translation cache fails"
+  },
+  "lyrics_translation_aiParameters": {
+    "message": "Az MI elutasította a kérést. Ellenőrizd a modellt és az opcionális paramétereket a beállításokban.",
+    "description": "Error for a bad request from the configured AI endpoint"
+  },
   "options_language_translationLanguage": {
     "message": "Fordítás nyelve",
     "description": "Translation language setting label"

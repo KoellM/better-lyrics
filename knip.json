@@ -6,6 +6,7 @@
     "src/videoQualityPage.ts",
     "src/options/background.ts",
     "src/options/options.ts",
+    "src/options/translation.ts",
     "src/options/editor.ts",
     "src/options/marketplace.ts",
     "src/options/unison/unison.ts",

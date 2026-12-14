@@ -1,0 +1,48 @@
+body { overflow: visible; }
+main {
+  max-width: 40rem;
+  margin: auto;
+  padding: clamp(12px, 4vw, 48px);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+header, footer, .key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--card-pad);
+}
+header { color: var(--text); }
+h1 { margin: var(--row-pad) 0 var(--page-pad); font-size: var(--font-size-4xl); font-weight: 700; }
+h2 { font-size: var(--font-size-lg); font-weight: 600; margin: 0; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ui-card { margin-bottom: var(--row-pad); padding: var(--card-pad); }
+.ui-row { padding-block: var(--card-pad); }
+.ui-row > div { min-width: 0; overflow-wrap: anywhere; }
+.ui-row__sub, p { color: var(--text-muted); font-size: var(--font-size-sm); }
+p { margin: var(--card-pad) var(--row-pad); }
+.fields {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 2.5fr);
+  align-items: center;
+  padding: var(--row-pad);
+  gap: var(--row-pad);
+}
+.ui-field { min-width: 0; width: 100%; }
+.key input { flex: 1 1 12rem; }
+.prompt-content { grid-column: 1 / -1; }
+#prompt-modes { row-gap: 1rem; }
+textarea.ui-field { height: auto; resize: vertical; padding: var(--row-pad); line-height: 1.5; margin-top: var(--row-pad); }
+.ui-card > details { border-block: 1px solid var(--divider); margin-block: var(--card-pad); }
+summary { padding: var(--row-pad); cursor: pointer; color: var(--text); }
+#prompt-preview summary { padding: var(--card-pad) 0 0; font-size: var(--font-size-sm); }
+#prompt-preview div { margin-top: var(--card-pad); white-space: pre-line; color: var(--text); font-size: var(--font-size-md); }
+footer { padding-block: var(--card-pad); }
+output { display: block; color: var(--text); padding-block: var(--card-pad); }
+output[data-kind="error"] { color: var(--danger); }
+output[data-kind="success"] { color: var(--success); }
+@media (max-width: 500px) {
+  .fields { grid-template-columns: minmax(0, 1fr); gap: var(--card-pad); }
+  .ui-button { white-space: normal; overflow-wrap: anywhere; }
+  .ui-row:has(#current, #cache-stats) { flex-wrap: wrap; }
+}

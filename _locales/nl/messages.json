@@ -383,6 +383,266 @@
     "message": "Vertaal songteksten",
     "description": "Translate song lyrics setting label"
   },
+  "options_translation_engine": {
+    "message": "Vertaalservice",
+    "description": "Translation engine setting label"
+  },
+  "options_translation_engineBuiltin": {
+    "message": "Ingebouwde vertaling",
+    "description": "Default translation engine"
+  },
+  "options_translation_current": {
+    "message": "Actieve service",
+    "description": "Selected translation engine"
+  },
+  "options_translation_useBuiltin": {
+    "message": "Ingebouwde vertaling gebruiken",
+    "description": "Switch back to the default translation engine"
+  },
+  "options_translation_disabledHint": {
+    "message": "Songteksten vertalen staat uit. Zet dit aan in de taalinstellingen van de extensie.",
+    "description": "Reminder for the separate lyrics translation switch"
+  },
+  "options_translation_advanced": {
+    "message": "Geavanceerde instellingen",
+    "description": "Disclosure for optional generation settings"
+  },
+  "options_translation_aiModelHint": {
+    "message": "Voer de model-ID van de aanbieder in",
+    "description": "Model identifier hint"
+  },
+  "options_translation_unsaved": {
+    "message": "Niet-opgeslagen wijzigingen",
+    "description": "Translation form has unsaved edits"
+  },
+  "options_translation_saving": {
+    "message": "Opslaan…",
+    "description": "Translation settings save in progress"
+  },
+  "options_translation_savedNeedsAccess": {
+    "message": "Instellingen opgeslagen. Sla opnieuw op en geef toegang tot het eindpunt om te beginnen met vertalen.",
+    "description": "Saved credentials with pending host permission"
+  },
+  "options_translation_stale": {
+    "message": "De instellingen zijn in een ander tabblad gewijzigd. Herlaad deze pagina voordat je opnieuw opslaat.",
+    "description": "Concurrent settings update"
+  },
+  "options_translation_engineAi": {
+    "message": "AI (compatibel met OpenAI)",
+    "description": "Custom AI translation engine name"
+  },
+  "options_translation_engineSave": {
+    "message": "Opslaan en AI gebruiken",
+    "description": "Button that saves the selected translation engine"
+  },
+  "options_translation_engineApplied": {
+    "message": "Vertaalinstellingen opgeslagen.",
+    "description": "Status after saving the translation engine"
+  },
+  "options_translation_engineSaveFailed": {
+    "message": "Kan de instellingen van de vertaalservice niet laden of toepassen.",
+    "description": "Translation settings storage error"
+  },
+  "options_translation_aiEndpoint": {
+    "message": "Basis-URL of eindpunt van de API",
+    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+  },
+  "options_translation_aiModel": {
+    "message": "Model-ID",
+    "description": "Model ID on the user's AI endpoint"
+  },
+  "options_translation_aiKey": {
+    "message": "API-sleutel",
+    "description": "AI provider credential field label"
+  },
+  "options_translation_aiKeyOptional": {
+    "message": "Optioneel voor lokale services",
+    "description": "Placeholder for an optional API key"
+  },
+  "options_translation_aiKeyStored": {
+    "message": "Laat leeg om de opgeslagen sleutel te gebruiken",
+    "description": "Placeholder when the endpoint has a saved API key"
+  },
+  "options_translation_aiRemoveKey": {
+    "message": "Opgeslagen sleutel verwijderen",
+    "description": "Button that removes the stored API key"
+  },
+  "options_translation_aiKeyRemoved": {
+    "message": "Opgeslagen sleutel verwijderd.",
+    "description": "Status after removing the saved API key"
+  },
+  "options_translation_aiDisclosure": {
+    "message": "Bij AI-vertaling gaan songteksten en je instructies naar het bovenstaande eindpunt. De API-sleutel wordt op dit apparaat bewaard en alleen naar dat eindpunt gestuurd.",
+    "description": "Data disclosure shown before saving AI translation settings"
+  },
+  "options_translation_aiInvalidEndpoint": {
+    "message": "Vul de basis-URL of het volledige eindpunt van Chat Completions in. Gebruik HTTPS, of HTTP op localhost of 127.0.0.1. Laat inloggegevens, queryparameters en fragmenten weg.",
+    "description": "Invalid custom endpoint URL"
+  },
+  "options_translation_aiModelRequired": {
+    "message": "Voer de model-ID van je eindpunt in.",
+    "description": "Missing AI model ID"
+  },
+  "options_translation_aiInvalidKey": {
+    "message": "Voer een geldige API-sleutel in zonder spaties of regeleinden.",
+    "description": "Invalid AI API key"
+  },
+  "options_translation_aiPermissionDenied": {
+    "message": "Geef in de vertaalinstellingen toegang tot het AI-eindpunt.",
+    "description": "AI endpoint host access denied or revoked"
+  },
+  "lyrics_translation_aiLoading": {
+    "message": "Songtekst vertalen met AI…",
+    "description": "Status shown while AI lyric translation is in progress"
+  },
+  "lyrics_translation_aiAuthentication": {
+    "message": "AI-vertaling geweigerd. Controleer je API-sleutel en modeltoegang in de instellingen.",
+    "description": "HTTP 401 or 403 from the AI endpoint"
+  },
+  "lyrics_translation_aiBilling": {
+    "message": "De AI-aanbieder vereist betaling. Controleer je tegoed of de bestedingslimiet van de API-sleutel.",
+    "description": "HTTP 402 from the configured AI provider"
+  },
+  "lyrics_translation_aiNotFound": {
+    "message": "Eindpunt of route naar het model niet gevonden. Controleer de API-URL en de volledige model-ID.",
+    "description": "HTTP 404 from the configured AI provider"
+  },
+  "lyrics_translation_aiRateLimit": {
+    "message": "Te veel AI-verzoeken. Probeer het later opnieuw.",
+    "description": "HTTP 429 from the AI endpoint"
+  },
+  "lyrics_translation_aiTimeout": {
+    "message": "De wachttijd voor AI-vertaling is verstreken. Je kunt die aanpassen in de vertaalinstellingen.",
+    "description": "AI request timeout"
+  },
+  "lyrics_translation_aiResponse": {
+    "message": "De AI gaf een ongeldige vertaling. Controleer het gekozen model in de instellingen.",
+    "description": "Model response that cannot be mapped to lyric lines"
+  },
+  "lyrics_translation_aiConnection": {
+    "message": "AI-vertaling mislukt. Controleer het API-eindpunt en het model in de instellingen.",
+    "description": "AI network error or unexpected HTTP response"
+  },
+  "options_translation_aiTemperature": {
+    "message": "Temperatuur",
+    "description": "Optional sampling temperature for AI translation"
+  },
+  "options_translation_aiReasoning": {
+    "message": "Denkinspanning",
+    "description": "Optional reasoning effort for AI translation"
+  },
+  "options_translation_aiCompletionTokens": {
+    "message": "Maximaal aantal uitvoertokens",
+    "description": "Optional maximum generation tokens, including reasoning when supported"
+  },
+  "options_translation_aiTimeout": {
+    "message": "Wachttijd per verzoek (s)",
+    "description": "Time allowed per batch, measured between content updates when streaming"
+  },
+  "options_translation_aiStream": {
+    "message": "Streaming",
+    "description": "Switch for live display of AI lyrics translations as they arrive"
+  },
+  "options_translation_aiStreamHint": {
+    "message": "Toont de vertaling in kleine delen tijdens het afspelen. De wachttijd geldt tussen updates.",
+    "description": "Explanation of the streaming translation switch"
+  },
+  "options_translation_aiPrompt": {
+    "message": "Vertaalinstructies",
+    "description": "Label for the AI lyrics translation prompt options"
+  },
+  "options_translation_aiPromptOriginal": {
+    "message": "Standaard",
+    "description": "Default AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptEnhanced": {
+    "message": "Uitgebreid",
+    "description": "Detailed AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptCustom": {
+    "message": "Aangepast",
+    "description": "Option to write your own AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptOriginalHint": {
+    "message": "Houdt regels kort en natuurlijk met behoud van beeldspraak, woordspelingen en herhalingen.",
+    "description": "Explanation of the default translation prompt"
+  },
+  "options_translation_aiPromptEnhancedHint": {
+    "message": "Herkent de taal per regel en behoudt uitroepen, improvisaties en achtergrondzang. In meertalige regels blijven delen in de doeltaal ongewijzigd.",
+    "description": "Explanation of the detailed translation prompt"
+  },
+  "options_translation_aiPromptHint": {
+    "message": "Schrijf je eigen instructies. De extensie voegt regels toe om elke vertaling aan de juiste regel te koppelen.",
+    "description": "Explanation of the custom prompt and fixed line alignment rules"
+  },
+  "options_translation_aiPromptPreview": {
+    "message": "Instructies bekijken",
+    "description": "Expand to read the selected built-in translation prompt"
+  },
+  "options_translation_aiPromptRequired": {
+    "message": "Schrijf je eigen instructies of kies een ingebouwde optie.",
+    "description": "Shown when the custom translation prompt is empty"
+  },
+  "options_translation_aiParameterDefault": {
+    "message": "Standaard van aanbieder",
+    "description": "Placeholder for an optional AI model parameter"
+  },
+  "options_translation_aiInvalidTemperature": {
+    "message": "Voer een temperatuur van 0 tot 2 in of laat dit leeg.",
+    "description": "Invalid AI sampling temperature"
+  },
+  "options_translation_aiInvalidReasoning": {
+    "message": "Gebruik voor denkinspanning letters, cijfers, koppeltekens of liggende streepjes.",
+    "description": "Invalid AI reasoning effort identifier"
+  },
+  "options_translation_aiInvalidCompletionTokens": {
+    "message": "Voer een positief geheel getal in voor de tokenlimiet of laat dit leeg.",
+    "description": "Invalid AI maximum completion token count"
+  },
+  "options_translation_aiInvalidTimeout": {
+    "message": "Voer een geheel aantal seconden van 1 tot $MAX$ in of laat dit leeg.",
+    "description": "Invalid AI request timeout",
+    "placeholders": {
+      "max": { "content": "$1" }
+    }
+  },
+  "options_translation_aiCache": {
+    "message": "Cache voor AI-vertalingen",
+    "description": "Heading for local AI translation storage"
+  },
+  "options_translation_aiCacheStats": {
+    "message": "$COUNT$ / $LIMIT$ batches · $SIZE$ gecomprimeerd",
+    "description": "Cached AI translation batches and compressed payload size",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "limit": { "content": "$2" },
+      "size": { "content": "$3" }
+    }
+  },
+  "options_translation_aiCacheHint": {
+    "message": "Vertalingen blijven zonder vervaldatum in deze browser. Als de cache vol is, vervangt elke nieuwe batch de batch die het langst niet is gebruikt.",
+    "description": "AI translation cache retention and eviction policy"
+  },
+  "options_translation_aiCacheStatsFailed": {
+    "message": "Cachegebruik niet beschikbaar.",
+    "description": "Shown when the AI translation cache size cannot be read"
+  },
+  "options_translation_aiClearCache": {
+    "message": "Cache voor AI-vertalingen legen",
+    "description": "Button that clears AI lyrics translations stored in the current browser"
+  },
+  "options_translation_aiCacheCleared": {
+    "message": "Cache voor AI-vertalingen geleegd.",
+    "description": "Status shown after clearing AI translation cache"
+  },
+  "options_translation_aiCacheClearFailed": {
+    "message": "Kan de cache voor AI-vertalingen niet legen.",
+    "description": "Error shown when clearing the AI translation cache fails"
+  },
+  "lyrics_translation_aiParameters": {
+    "message": "Het AI-eindpunt heeft het verzoek geweigerd. Controleer het model en de optionele parameters in de instellingen.",
+    "description": "Error for a bad request from the configured AI endpoint"
+  },
   "options_language_translationLanguage": {
     "message": "Taal van vertaling",
     "description": "Translation language setting label"

@@ -3,6 +3,7 @@ import { translateContributorCreditLabels } from "@modules/lyrics/contributorCre
 import type { PlayerDetails } from "@core/appState";
 import { CUSTOM_THEME_STYLE_ID } from "@braccato/core/constants";
 import { applyLyricDecorations } from "@modules/lyrics/lyricDecorations";
+import type { LyricDecorations } from "@modules/lyrics/injectLyrics";
 import type { Lyric, LyricsRenderer } from "@braccato/core";
 import { createLyricsView } from "@modules/ui/lyricsRenderer";
 import { VIDEO_QUALITY_BOOST_EVENT } from "@modules/settings/videoQuality";
@@ -10,6 +11,7 @@ import { shouldShowWindowStage } from "@modules/karaoke/gate";
 import { createKaraokeStage, type KaraokeStage } from "@modules/karaoke/stage";
 import { getPlayerVideo, isAdPlaying, isVideoModeShown } from "@modules/ui/playerControls/playerBarControls";
 import {
+  onDecorations,
   onLyrics,
   onLyricsSynced,
   type PictureInPictureLyricsPayload,
@@ -375,7 +377,7 @@ export function createPictureInPictureHost(
       buildStage(payload);
       applyDecorations();
       syncSourceFooter();
-      // The decorations and the footer both land after the build measured itself, and both add height.
+      // The footer is host DOM, so its added height needs a layout beyond core's decoration refresh.
       measureLyrics();
       if (animate) {
         tickLyrics(false);
@@ -451,11 +453,10 @@ export function createPictureInPictureHost(
    * Run after every build rather than only when the payload changes, because a theme change rebuilds
    * the lyrics from scratch and would otherwise drop them.
    */
-  function applyDecorations(): void {
-    const decorations = lyricsPayload?.decorations;
+  function applyDecorations(decorations: LyricDecorations | undefined = lyricsPayload?.decorations): void {
     if (!activeRenderer || !decorations) return;
     applyLyricDecorations(activeRenderer, decorations);
-    if (hasTimedLyrics(lyricsPayload)) activeStage?.applyDecorations(decorations, () => tickLyrics(false));
+    if (hasTimedLyrics(lyricsPayload)) activeStage?.applyDecorations(decorations);
   }
 
   function measureLyrics(): void {
@@ -542,20 +543,29 @@ export function createPictureInPictureHost(
   document.addEventListener(PLAYER_TIME_EVENT, trackPlayerVideo);
 
   const unsubscribeLyrics = onLyrics(payload => {
+    const injectionChanged = lyricsPayload?.injectionId !== payload.injectionId;
     lyricsPayload = payload;
     // An offset nudge republishes the same lines. Rebuilding on one would throw away the DOM the
     // window is animating and restart the line it is part way through. A theme change republishes
     // them too, and the rebuild that one wants is decided where the theme arrives instead.
-    if (!hasSameLines(builtLines, payload.lyrics) || !hasSameNames(builtSongwriters, payload.songwriters)) {
+    if (
+      injectionChanged ||
+      !hasSameLines(builtLines, payload.lyrics) ||
+      !hasSameNames(builtSongwriters, payload.songwriters)
+    ) {
       buildLyrics(activeView?.isSwitchingMode !== true);
       return;
     }
     activeRenderer?.setLanguage(payload.language);
     activeStage?.setLanguage(payload.language);
-    // A translation or romanization batch lands on the same lines, so nothing above rebuilds and
-    // the new text has to be hung off the DOM that is already up. The lines grow, so re-measure.
+    // Core batches decorations and settles the changed layout on its own animation frame.
     applyDecorations();
-    measureLyrics();
+  });
+
+  const unsubscribeDecorations = onDecorations(({ injectionId, decorations }) => {
+    if (!lyricsPayload || lyricsPayload.injectionId !== injectionId) return;
+    Object.assign(lyricsPayload.decorations, decorations);
+    applyDecorations(decorations);
   });
 
   function renderLoadingShell(pipWindow: Window): void {
@@ -666,6 +676,7 @@ export function createPictureInPictureHost(
     reportFailure: environment.reportFailure,
     dispose: () => {
       unsubscribeLyrics();
+      unsubscribeDecorations();
       unsubscribeLyricsSynced();
       document.removeEventListener(PLAYER_TIME_EVENT, trackPlayerVideo);
     },

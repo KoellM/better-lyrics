@@ -1,4 +1,5 @@
 import { AppState } from "@core/appState";
+import type { LyricDecorations } from "@modules/lyrics/injectLyrics";
 import { isKaraokeWanted } from "@modules/karaoke/state";
 import { syncKaraoke } from "@modules/karaoke/karaokeView";
 import { publishPictureInPictureLyrics } from "@modules/ui/pictureInPicture/lyricsPublisher";
@@ -7,9 +8,9 @@ import { publishPictureInPictureLyrics } from "@modules/ui/pictureInPicture/lyri
  * Tells every view other than the side panel that what it shows may have changed: an injection, a
  * cleanup, a theme change, an offset nudge, or a translation or romanization batch landing.
  */
-export function publishSecondaryViews(): void {
-  publishPictureInPictureLyrics();
-  syncKaraoke();
+export function publishSecondaryViews(decorations?: LyricDecorations): void {
+  publishPictureInPictureLyrics(decorations);
+  syncKaraoke(decorations);
 }
 
 /** Whether a view other than the side panel needs lyrics loaded while the lyrics tab is not selected. */

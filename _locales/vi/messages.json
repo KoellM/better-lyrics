@@ -383,6 +383,266 @@
     "message": "Dịch lời bài hát",
     "description": "Translate song lyrics setting label"
   },
+  "options_translation_engine": {
+    "message": "Công cụ dịch",
+    "description": "Translation engine setting label"
+  },
+  "options_translation_engineBuiltin": {
+    "message": "Công cụ dịch tích hợp",
+    "description": "Default translation engine"
+  },
+  "options_translation_current": {
+    "message": "Công cụ hiện tại",
+    "description": "Selected translation engine"
+  },
+  "options_translation_useBuiltin": {
+    "message": "Dùng công cụ dịch tích hợp",
+    "description": "Switch back to the default translation engine"
+  },
+  "options_translation_disabledHint": {
+    "message": "Tính năng dịch lời bài hát đang tắt. Hãy bật trong phần cài đặt ngôn ngữ của tiện ích.",
+    "description": "Reminder for the separate lyrics translation switch"
+  },
+  "options_translation_advanced": {
+    "message": "Cài đặt nâng cao",
+    "description": "Disclosure for optional generation settings"
+  },
+  "options_translation_aiModelHint": {
+    "message": "Nhập ID mô hình của nhà cung cấp",
+    "description": "Model identifier hint"
+  },
+  "options_translation_unsaved": {
+    "message": "Thay đổi chưa lưu",
+    "description": "Translation form has unsaved edits"
+  },
+  "options_translation_saving": {
+    "message": "Đang lưu…",
+    "description": "Translation settings save in progress"
+  },
+  "options_translation_savedNeedsAccess": {
+    "message": "Đã lưu cài đặt. Hãy lưu lại và cho phép truy cập điểm cuối để bắt đầu dịch.",
+    "description": "Saved credentials with pending host permission"
+  },
+  "options_translation_stale": {
+    "message": "Cài đặt đã thay đổi ở thẻ khác. Hãy tải lại trang trước khi lưu.",
+    "description": "Concurrent settings update"
+  },
+  "options_translation_engineAi": {
+    "message": "AI (tương thích OpenAI)",
+    "description": "Custom AI translation engine name"
+  },
+  "options_translation_engineSave": {
+    "message": "Lưu và dùng AI",
+    "description": "Button that saves the selected translation engine"
+  },
+  "options_translation_engineApplied": {
+    "message": "Đã lưu cài đặt dịch.",
+    "description": "Status after saving the translation engine"
+  },
+  "options_translation_engineSaveFailed": {
+    "message": "Không thể tải hoặc áp dụng cài đặt công cụ dịch.",
+    "description": "Translation settings storage error"
+  },
+  "options_translation_aiEndpoint": {
+    "message": "URL cơ sở hoặc điểm cuối API",
+    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+  },
+  "options_translation_aiModel": {
+    "message": "ID mô hình",
+    "description": "Model ID on the user's AI endpoint"
+  },
+  "options_translation_aiKey": {
+    "message": "Khóa API",
+    "description": "AI provider credential field label"
+  },
+  "options_translation_aiKeyOptional": {
+    "message": "Không bắt buộc với dịch vụ cục bộ",
+    "description": "Placeholder for an optional API key"
+  },
+  "options_translation_aiKeyStored": {
+    "message": "Để trống để dùng lại khóa đã lưu",
+    "description": "Placeholder when the endpoint has a saved API key"
+  },
+  "options_translation_aiRemoveKey": {
+    "message": "Xóa khóa đã lưu",
+    "description": "Button that removes the stored API key"
+  },
+  "options_translation_aiKeyRemoved": {
+    "message": "Đã xóa khóa đã lưu.",
+    "description": "Status after removing the saved API key"
+  },
+  "options_translation_aiDisclosure": {
+    "message": "Khi bật dịch bằng AI, tiện ích gửi lời bài hát và chỉ dẫn của bạn đến điểm cuối ở trên. Khóa API được lưu trên thiết bị này và chỉ gửi đến điểm cuối đó.",
+    "description": "Data disclosure shown before saving AI translation settings"
+  },
+  "options_translation_aiInvalidEndpoint": {
+    "message": "Nhập URL cơ sở hoặc điểm cuối đầy đủ của Chat Completions. Dùng HTTPS hoặc HTTP với localhost hay 127.0.0.1. Không đưa thông tin đăng nhập, tham số truy vấn hoặc đoạn neo vào URL.",
+    "description": "Invalid custom endpoint URL"
+  },
+  "options_translation_aiModelRequired": {
+    "message": "Nhập ID mô hình mà điểm cuối sử dụng.",
+    "description": "Missing AI model ID"
+  },
+  "options_translation_aiInvalidKey": {
+    "message": "Nhập khóa API hợp lệ, không chứa khoảng trắng hoặc ký tự xuống dòng.",
+    "description": "Invalid AI API key"
+  },
+  "options_translation_aiPermissionDenied": {
+    "message": "Cho phép truy cập điểm cuối AI trong phần cài đặt dịch.",
+    "description": "AI endpoint host access denied or revoked"
+  },
+  "lyrics_translation_aiLoading": {
+    "message": "Đang dịch lời bài hát bằng AI…",
+    "description": "Status shown while AI lyric translation is in progress"
+  },
+  "lyrics_translation_aiAuthentication": {
+    "message": "Yêu cầu dịch bằng AI bị từ chối. Kiểm tra khóa API và quyền truy cập mô hình trong cài đặt.",
+    "description": "HTTP 401 or 403 from the AI endpoint"
+  },
+  "lyrics_translation_aiBilling": {
+    "message": "Nhà cung cấp AI yêu cầu thanh toán. Kiểm tra số dư hoặc hạn mức chi tiêu của khóa API.",
+    "description": "HTTP 402 from the configured AI provider"
+  },
+  "lyrics_translation_aiNotFound": {
+    "message": "Không tìm thấy điểm cuối hoặc đường dẫn đến mô hình. Kiểm tra URL API và ID đầy đủ của mô hình.",
+    "description": "HTTP 404 from the configured AI provider"
+  },
+  "lyrics_translation_aiRateLimit": {
+    "message": "Đã đạt giới hạn tần suất yêu cầu AI. Vui lòng thử lại sau.",
+    "description": "HTTP 429 from the AI endpoint"
+  },
+  "lyrics_translation_aiTimeout": {
+    "message": "Đã hết thời gian chờ AI dịch. Bạn có thể điều chỉnh thời gian chờ trong cài đặt dịch.",
+    "description": "AI request timeout"
+  },
+  "lyrics_translation_aiResponse": {
+    "message": "AI trả về bản dịch không hợp lệ. Kiểm tra mô hình đã chọn trong cài đặt.",
+    "description": "Model response that cannot be mapped to lyric lines"
+  },
+  "lyrics_translation_aiConnection": {
+    "message": "Không thể dịch bằng AI. Kiểm tra điểm cuối API và mô hình trong cài đặt.",
+    "description": "AI network error or unexpected HTTP response"
+  },
+  "options_translation_aiTemperature": {
+    "message": "Nhiệt độ",
+    "description": "Optional sampling temperature for AI translation"
+  },
+  "options_translation_aiReasoning": {
+    "message": "Mức độ suy luận",
+    "description": "Optional reasoning effort for AI translation"
+  },
+  "options_translation_aiCompletionTokens": {
+    "message": "Số token đầu ra tối đa",
+    "description": "Optional maximum generation tokens, including reasoning when supported"
+  },
+  "options_translation_aiTimeout": {
+    "message": "Thời gian chờ (giây)",
+    "description": "Time allowed per batch, measured between content updates when streaming"
+  },
+  "options_translation_aiStream": {
+    "message": "Truyền trực tuyến",
+    "description": "Switch for live display of AI lyrics translations as they arrive"
+  },
+  "options_translation_aiStreamHint": {
+    "message": "Hiển thị bản dịch theo từng nhóm nhỏ khi phát nhạc. Thời gian chờ áp dụng giữa các lần cập nhật.",
+    "description": "Explanation of the streaming translation switch"
+  },
+  "options_translation_aiPrompt": {
+    "message": "Chỉ dẫn dịch",
+    "description": "Label for the AI lyrics translation prompt options"
+  },
+  "options_translation_aiPromptOriginal": {
+    "message": "Mặc định",
+    "description": "Default AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptEnhanced": {
+    "message": "Chi tiết",
+    "description": "Detailed AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptCustom": {
+    "message": "Tùy chỉnh",
+    "description": "Option to write your own AI lyrics translation prompt"
+  },
+  "options_translation_aiPromptOriginalHint": {
+    "message": "Dịch ngắn gọn, tự nhiên và giữ lại hình ảnh, lối chơi chữ cùng các câu lặp.",
+    "description": "Explanation of the default translation prompt"
+  },
+  "options_translation_aiPromptEnhancedHint": {
+    "message": "Nhận diện ngôn ngữ từng dòng, giữ lại thán từ, đoạn ngẫu hứng và lời hát bè. Với dòng có nhiều ngôn ngữ, giữ nguyên phần đã ở ngôn ngữ đích.",
+    "description": "Explanation of the detailed translation prompt"
+  },
+  "options_translation_aiPromptHint": {
+    "message": "Viết chỉ dẫn của bạn. Tiện ích sẽ thêm quy tắc để căn bản dịch theo từng dòng lời bài hát.",
+    "description": "Explanation of the custom prompt and fixed line alignment rules"
+  },
+  "options_translation_aiPromptPreview": {
+    "message": "Xem chỉ dẫn",
+    "description": "Expand to read the selected built-in translation prompt"
+  },
+  "options_translation_aiPromptRequired": {
+    "message": "Nhập chỉ dẫn riêng hoặc chọn chỉ dẫn có sẵn.",
+    "description": "Shown when the custom translation prompt is empty"
+  },
+  "options_translation_aiParameterDefault": {
+    "message": "Mặc định của nhà cung cấp",
+    "description": "Placeholder for an optional AI model parameter"
+  },
+  "options_translation_aiInvalidTemperature": {
+    "message": "Nhập nhiệt độ từ 0 đến 2 hoặc để trống.",
+    "description": "Invalid AI sampling temperature"
+  },
+  "options_translation_aiInvalidReasoning": {
+    "message": "Chỉ dùng chữ cái, chữ số, dấu gạch nối hoặc gạch dưới cho mức độ suy luận.",
+    "description": "Invalid AI reasoning effort identifier"
+  },
+  "options_translation_aiInvalidCompletionTokens": {
+    "message": "Nhập số nguyên dương cho giới hạn token hoặc để trống.",
+    "description": "Invalid AI maximum completion token count"
+  },
+  "options_translation_aiInvalidTimeout": {
+    "message": "Nhập số giây nguyên từ 1 đến $MAX$ hoặc để trống.",
+    "description": "Invalid AI request timeout",
+    "placeholders": {
+      "max": { "content": "$1" }
+    }
+  },
+  "options_translation_aiCache": {
+    "message": "Bộ nhớ đệm bản dịch AI",
+    "description": "Heading for local AI translation storage"
+  },
+  "options_translation_aiCacheStats": {
+    "message": "Đã dùng $COUNT$ / $LIMIT$ nhóm · $SIZE$ sau khi nén",
+    "description": "Cached AI translation batches and compressed payload size",
+    "placeholders": {
+      "count": { "content": "$1" },
+      "limit": { "content": "$2" },
+      "size": { "content": "$3" }
+    }
+  },
+  "options_translation_aiCacheHint": {
+    "message": "Bản dịch được lưu trong trình duyệt này không thời hạn. Khi bộ nhớ đệm đầy, nhóm mới sẽ thay thế nhóm lâu nhất chưa được dùng lại.",
+    "description": "AI translation cache retention and eviction policy"
+  },
+  "options_translation_aiCacheStatsFailed": {
+    "message": "Không thể xem dung lượng đã dùng.",
+    "description": "Shown when the AI translation cache size cannot be read"
+  },
+  "options_translation_aiClearCache": {
+    "message": "Xóa bộ nhớ đệm bản dịch AI",
+    "description": "Button that clears AI lyrics translations stored in the current browser"
+  },
+  "options_translation_aiCacheCleared": {
+    "message": "Đã xóa bộ nhớ đệm bản dịch AI.",
+    "description": "Status shown after clearing AI translation cache"
+  },
+  "options_translation_aiCacheClearFailed": {
+    "message": "Không thể xóa bộ nhớ đệm bản dịch AI.",
+    "description": "Error shown when clearing the AI translation cache fails"
+  },
+  "lyrics_translation_aiParameters": {
+    "message": "Điểm cuối AI từ chối yêu cầu. Kiểm tra mô hình và các tham số tùy chọn trong cài đặt.",
+    "description": "Error for a bad request from the configured AI endpoint"
+  },
   "options_language_translationLanguage": {
     "message": "Ngôn ngữ dịch",
     "description": "Translation language setting label"

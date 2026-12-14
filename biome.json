@@ -11,6 +11,7 @@
       "!**/dist",
       "!**/node_modules",
       "!**/.claude",
+      "!**/.extension-js",
       "!**/docs",
       "!www/.next/**/*",
       "!src/options.html",

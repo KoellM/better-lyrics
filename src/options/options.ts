@@ -51,6 +51,8 @@ import { showModal } from "@/options/editor/ui/feedback";
 import { initStoreUI, setupYourThemesButton } from "@/options/store/store";
 import { checkForStableRelease } from "@/options/updateNotice";
 import { errorCore, warnCore } from "@core/logger";
+import { reloadYouTubeMusicLyrics } from "./reloadLyrics";
+import { readTranslationSettings } from "@modules/aiTranslation/storage";
 
 import { normalizeVideoQualitySettings, type VideoQualitySettings } from "@modules/settings/videoQuality";
 import { syncVideoQualityControls, videoQualityOptions } from "@/options/videoQualityControls";
@@ -245,15 +247,23 @@ const saveOptionsToStorage = (options: Options): void => {
   });
 };
 
-const reloadYouTubeMusicLyrics = async (): Promise<void> => {
-  const tabs = await chrome.tabs.query({ url: "https://music.youtube.com/*" });
-  const results = await Promise.allSettled(
-    tabs.flatMap(tab => (tab.id == null ? [] : [chrome.tabs.sendMessage(tab.id, { action: "reloadLyrics" })]))
-  );
-  for (const result of results) {
-    if (result.status === "rejected") warnCore("reloadLyrics send failed:", result.reason);
-  }
-};
+function initTranslationLink() {
+  const label = document.getElementById("translation-engine-label")!;
+  document.getElementById("translation-engine")!.addEventListener("click", () => {
+    void chrome.tabs.create({ url: chrome.runtime.getURL("pages/translation.html") });
+  });
+  const refresh = () =>
+    void readTranslationSettings().then(
+      ({ engine }) => {
+        label.textContent = t(engine === "ai" ? "options_translation_engineAi" : "options_translation_engineBuiltin");
+      },
+      () => {
+        label.textContent = t("options_translation_engineSaveFailed");
+      }
+    );
+  refresh();
+  window.addEventListener("focus", refresh);
+}
 
 const clearTransientLyrics = async (): Promise<void> => {
   try {
@@ -745,6 +755,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   mountIcons(document);
   initRefreshLyricsButton(() => toast.error(t("options_alert_refreshFailed")));
   mountDropdownFields();
+  initTranslationLink();
   initTooltips(document.body);
   initTriSwitch("letterWaveSwitch");
   initTriSwitch("fullscreenControlsSwitch");
