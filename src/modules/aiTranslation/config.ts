@@ -13,7 +13,7 @@ export interface AiTranslationConfig {
   prompt?: string;
 }
 
-export const DEFAULT_AI_TIMEOUT_SECONDS = 25;
+export const DEFAULT_AI_TIMEOUT_SECONDS = 90;
 export const MAX_AI_TIMEOUT_SECONDS = 300;
 
 export function getAiTranslationTimeoutMs(seconds?: number): number {
