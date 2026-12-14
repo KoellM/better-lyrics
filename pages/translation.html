@@ -33,6 +33,17 @@
           <section class="ui-card">
             <h2 class="ui-card__head">__MSG_options_translation_engineAi__</h2>
             <div class="fields">
+              <span id="api-label">__MSG_options_translation_aiApiType__</span>
+              <div class="ui-filter-bar__options" id="api-types" role="radiogroup" aria-labelledby="api-label">
+                <label class="ui-chip">
+                  <input type="radio" name="api-type" value="chat" checked>
+                  <span>Chat Completions</span>
+                </label>
+                <label class="ui-chip">
+                  <input type="radio" name="api-type" value="responses">
+                  <span>Responses</span>
+                </label>
+              </div>
               <label for="endpoint">__MSG_options_translation_aiEndpoint__</label>
               <input class="ui-field" id="endpoint" type="url" placeholder="https://example.com/v1" required maxlength="2048" spellcheck="false">
               <label for="model">__MSG_options_translation_aiModel__</label>

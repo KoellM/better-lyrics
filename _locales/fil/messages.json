@@ -443,9 +443,13 @@
     "message": "Hindi ma-load o mailapat ang mga setting ng tagasalin.",
     "description": "Translation settings storage error"
   },
+  "options_translation_aiApiType": {
+    "message": "Uri ng API",
+    "description": "API type for AI translation"
+  },
   "options_translation_aiEndpoint": {
     "message": "Base URL o endpoint ng API",
-    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+    "description": "OpenAI-compatible API base URL or full Chat Completions or Responses endpoint"
   },
   "options_translation_aiModel": {
     "message": "Model ID",
@@ -476,7 +480,7 @@
     "description": "Data disclosure shown before saving AI translation settings"
   },
   "options_translation_aiInvalidEndpoint": {
-    "message": "Ilagay ang base URL o buong endpoint ng Chat Completions. Gumamit ng HTTPS, o HTTP sa localhost o 127.0.0.1. Huwag isama ang mga kredensyal, query parameter o fragment sa URL.",
+    "message": "Ilagay ang base URL o buong endpoint ng Chat Completions o Responses. Gumamit ng HTTPS, o HTTP sa localhost o 127.0.0.1. Huwag isama ang mga kredensyal, query parameter o fragment sa URL.",
     "description": "Invalid custom endpoint URL"
   },
   "options_translation_aiModelRequired": {

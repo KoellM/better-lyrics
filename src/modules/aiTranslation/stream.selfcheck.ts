@@ -56,4 +56,35 @@ await writer.write(encodeEvent(`,${JSON.stringify(second)}]\n${fence}`));
 await writer.write(Buffer.from("data: [DONE]\n\n"));
 assert.equal(await result, `${fence}json\n${JSON.stringify([first, second])}\n${fence}`);
 assert.deepEqual(received, [first, second]);
+
+const translated = JSON.stringify([first]);
+const responseFrames = (terminal: string) =>
+  new Response(
+    [
+      { type: "response.reasoning_summary_text.delta", delta: "ignored" },
+      { type: "response.output_text.delta", delta: translated },
+      { type: "response.output_text.done", text: translated },
+      {
+        type: terminal,
+        response: { output: [{ type: "message", content: [{ type: "output_text", text: translated }] }] },
+      },
+    ]
+      .map(event => `event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`)
+      .join("")
+  ).body!;
+const progress: unknown[] = [];
+const readResponse = (terminal: string) =>
+  readAiTranslationStream(
+    responseFrames(terminal),
+    line => progress.push(line),
+    () => undefined,
+    "responses"
+  );
+assert.equal(await readResponse("response.completed"), translated);
+assert.deepEqual(progress, [first], "final text snapshots must not replay streamed lyrics");
+await assert.rejects(
+  readResponse("response.incomplete"),
+  SyntaxError,
+  "a finished text part can still belong to an incomplete response"
+);
 console.log("AI translation stream self-check passed");

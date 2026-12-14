@@ -443,9 +443,13 @@
     "message": "Không thể tải hoặc áp dụng cài đặt công cụ dịch.",
     "description": "Translation settings storage error"
   },
+  "options_translation_aiApiType": {
+    "message": "Loại API",
+    "description": "API type for AI translation"
+  },
   "options_translation_aiEndpoint": {
     "message": "URL cơ sở hoặc điểm cuối API",
-    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+    "description": "OpenAI-compatible API base URL or full Chat Completions or Responses endpoint"
   },
   "options_translation_aiModel": {
     "message": "ID mô hình",
@@ -476,7 +480,7 @@
     "description": "Data disclosure shown before saving AI translation settings"
   },
   "options_translation_aiInvalidEndpoint": {
-    "message": "Nhập URL cơ sở hoặc điểm cuối đầy đủ của Chat Completions. Dùng HTTPS hoặc HTTP với localhost hay 127.0.0.1. Không đưa thông tin đăng nhập, tham số truy vấn hoặc đoạn neo vào URL.",
+    "message": "Nhập URL cơ sở hoặc điểm cuối đầy đủ của Chat Completions hoặc Responses. Dùng HTTPS hoặc HTTP với localhost hay 127.0.0.1. Không đưa thông tin đăng nhập, tham số truy vấn hoặc đoạn neo vào URL.",
     "description": "Invalid custom endpoint URL"
   },
   "options_translation_aiModelRequired": {

@@ -443,9 +443,13 @@
     "message": "Nu s-au putut încărca sau aplica setările motorului de traducere.",
     "description": "Translation settings storage error"
   },
+  "options_translation_aiApiType": {
+    "message": "Tip de API",
+    "description": "API type for AI translation"
+  },
   "options_translation_aiEndpoint": {
     "message": "URL de bază sau endpoint API",
-    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+    "description": "OpenAI-compatible API base URL or full Chat Completions or Responses endpoint"
   },
   "options_translation_aiModel": {
     "message": "ID model",
@@ -476,7 +480,7 @@
     "description": "Data disclosure shown before saving AI translation settings"
   },
   "options_translation_aiInvalidEndpoint": {
-    "message": "Introdu URL-ul de bază sau adresa completă pentru Chat Completions. Folosește HTTPS sau HTTP pentru localhost ori 127.0.0.1. Omite datele de autentificare, parametrii de interogare și fragmentele.",
+    "message": "Introdu URL-ul de bază sau adresa completă pentru Chat Completions sau Responses. Folosește HTTPS sau HTTP pentru localhost ori 127.0.0.1. Omite datele de autentificare, parametrii de interogare și fragmentele.",
     "description": "Invalid custom endpoint URL"
   },
   "options_translation_aiModelRequired": {

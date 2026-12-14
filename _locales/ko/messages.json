@@ -443,9 +443,13 @@
     "message": "번역 엔진 설정을 불러오거나 적용할 수 없습니다.",
     "description": "Translation settings storage error"
   },
+  "options_translation_aiApiType": {
+    "message": "API 유형",
+    "description": "API type for AI translation"
+  },
   "options_translation_aiEndpoint": {
     "message": "API 기본 URL 또는 엔드포인트",
-    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+    "description": "OpenAI-compatible API base URL or full Chat Completions or Responses endpoint"
   },
   "options_translation_aiModel": {
     "message": "모델 ID",
@@ -476,7 +480,7 @@
     "description": "Data disclosure shown before saving AI translation settings"
   },
   "options_translation_aiInvalidEndpoint": {
-    "message": "Chat Completions 기본 URL 또는 전체 엔드포인트를 입력하세요. HTTPS를 사용하세요. HTTP는 localhost 또는 127.0.0.1에서만 허용됩니다. 인증 정보, 쿼리 매개변수, 프래그먼트는 제외하세요.",
+    "message": "Chat Completions 또는 Responses 기본 URL 또는 전체 엔드포인트를 입력하세요. HTTPS를 사용하세요. HTTP는 localhost 또는 127.0.0.1에서만 허용됩니다. 인증 정보, 쿼리 매개변수, 프래그먼트는 제외하세요.",
     "description": "Invalid custom endpoint URL"
   },
   "options_translation_aiModelRequired": {

@@ -443,9 +443,13 @@
     "message": "Не вдалося завантажити або застосувати налаштування сервісу перекладу.",
     "description": "Translation settings storage error"
   },
+  "options_translation_aiApiType": {
+    "message": "Тип API",
+    "description": "API type for AI translation"
+  },
   "options_translation_aiEndpoint": {
     "message": "Базова URL-адреса або повна адреса API",
-    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+    "description": "OpenAI-compatible API base URL or full Chat Completions or Responses endpoint"
   },
   "options_translation_aiModel": {
     "message": "ID моделі",
@@ -476,7 +480,7 @@
     "description": "Data disclosure shown before saving AI translation settings"
   },
   "options_translation_aiInvalidEndpoint": {
-    "message": "Введіть базову URL-адресу або повну адресу Chat Completions. Використовуйте HTTPS. HTTP дозволено лише для localhost і 127.0.0.1. Вилучіть облікові дані, параметри запиту й фрагменти адреси.",
+    "message": "Введіть базову URL-адресу або повну адресу Chat Completions або Responses. Використовуйте HTTPS. HTTP дозволено лише для localhost і 127.0.0.1. Вилучіть облікові дані, параметри запиту й фрагменти адреси.",
     "description": "Invalid custom endpoint URL"
   },
   "options_translation_aiModelRequired": {

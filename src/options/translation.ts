@@ -1,6 +1,7 @@
 import { initI18n, loadLocaleOverride, t, uiLocale } from "@core/i18n";
 import { errorCore, warnCore } from "@core/logger";
 import {
+  type AiApi,
   type AiPromptMode,
   DEFAULT_AI_TIMEOUT_SECONDS,
   MAX_AI_TIMEOUT_SECONDS,
@@ -22,6 +23,7 @@ const input = (id: string) => document.getElementById(id) as HTMLInputElement;
 const form = document.querySelector("form")!;
 const fields = form.querySelector("fieldset")!;
 const status = form.querySelector("output")!;
+const apiTypes = form.elements.namedItem("api-type") as RadioNodeList;
 const endpoint = input("endpoint");
 const model = input("model");
 const key = input("key");
@@ -105,6 +107,7 @@ async function initialize() {
   let stored = await readTranslationSettings();
   const { ai } = stored;
   endpoint.value = ai?.endpoint ?? "";
+  apiTypes.value = parseAiEndpoint(endpoint.value)?.api ?? "chat";
   model.value = ai?.model ?? "";
   stream.checked = ai?.stream ?? false;
   temperature.value = ai?.temperature?.toString() ?? "";
@@ -118,10 +121,14 @@ async function initialize() {
   showPromptMode();
   document.getElementById("prompt-modes")!.addEventListener("change", showPromptMode);
 
+  function selectedEndpoint() {
+    return parseAiEndpoint(endpoint.value, apiTypes.value as AiApi);
+  }
+
   function updateKey() {
     const saved = stored.ai;
-    const matches =
-      saved?.apiKey && parseAiEndpoint(saved.endpoint)?.endpoint === parseAiEndpoint(endpoint.value)?.endpoint;
+    const url = selectedEndpoint();
+    const matches = saved?.apiKey && url && parseAiEndpoint(saved.endpoint)?.endpoint === url.endpoint;
     removeKey.hidden = !matches || !!key.value;
     key.placeholder = t(matches ? "options_translation_aiKeyStored" : "options_translation_aiKeyOptional");
   }
@@ -173,7 +180,7 @@ async function initialize() {
 
   form.addEventListener("submit", event => {
     event.preventDefault();
-    const url = parseAiEndpoint(endpoint.value);
+    const url = selectedEndpoint();
     if (!url) return invalid(endpoint, t("options_translation_aiInvalidEndpoint"));
     if (!model.value.trim()) return invalid(model, t("options_translation_aiModelRequired"));
     const apiKey = key.value.trim();
@@ -210,7 +217,16 @@ async function initialize() {
   });
 
   form.addEventListener("input", () => report(t("options_translation_unsaved")));
-  endpoint.addEventListener("input", updateKey);
+  endpoint.addEventListener("input", () => {
+    const url = parseAiEndpoint(endpoint.value);
+    if (url?.hasApiPath) apiTypes.value = url.api;
+    updateKey();
+  });
+  document.getElementById("api-types")!.addEventListener("change", () => {
+    const url = selectedEndpoint();
+    if (url?.hasApiPath) endpoint.value = url.endpoint;
+    updateKey();
+  });
   key.addEventListener("input", updateKey);
   builtin.addEventListener("click", () => void save({ engine: "google" }));
   removeKey.addEventListener("click", () => void save({ removeKey: true }));

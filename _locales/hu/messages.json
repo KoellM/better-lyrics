@@ -443,9 +443,13 @@
     "message": "A fordítómotor beállításait nem sikerült betölteni vagy alkalmazni.",
     "description": "Translation settings storage error"
   },
+  "options_translation_aiApiType": {
+    "message": "API típusa",
+    "description": "API type for AI translation"
+  },
   "options_translation_aiEndpoint": {
     "message": "API alap-URL vagy végpont",
-    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+    "description": "OpenAI-compatible API base URL or full Chat Completions or Responses endpoint"
   },
   "options_translation_aiModel": {
     "message": "Modellazonosító",
@@ -476,7 +480,7 @@
     "description": "Data disclosure shown before saving AI translation settings"
   },
   "options_translation_aiInvalidEndpoint": {
-    "message": "Add meg a Chat Completions alap-URL-jét vagy teljes végpontját. Használj HTTPS-t, HTTP-t csak localhost vagy 127.0.0.1 esetén. Hagyd ki a hitelesítési adatokat, lekérdezési paramétereket és URL-töredékeket.",
+    "message": "Add meg a Chat Completions vagy Responses alap-URL-jét vagy teljes végpontját. Használj HTTPS-t, HTTP-t csak localhost vagy 127.0.0.1 esetén. Hagyd ki a hitelesítési adatokat, lekérdezési paramétereket és URL-töredékeket.",
     "description": "Invalid custom endpoint URL"
   },
   "options_translation_aiModelRequired": {

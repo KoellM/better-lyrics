@@ -31,7 +31,7 @@ p { margin: var(--card-pad) var(--row-pad); }
 .ui-field { min-width: 0; width: 100%; }
 .key input { flex: 1 1 12rem; }
 .prompt-content { grid-column: 1 / -1; }
-#prompt-modes { row-gap: 1rem; }
+#api-types, #prompt-modes { row-gap: 1rem; }
 textarea.ui-field { height: auto; resize: vertical; padding: var(--row-pad); line-height: 1.5; margin-top: var(--row-pad); }
 .ui-card > details { border-block: 1px solid var(--divider); margin-block: var(--card-pad); }
 summary { padding: var(--row-pad); cursor: pointer; color: var(--text); }

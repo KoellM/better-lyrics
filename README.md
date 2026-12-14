@@ -5,7 +5,7 @@
 This fork of [Better Lyrics](https://github.com/better-lyrics/better-lyrics) adds optional AI translation on the `ai-translation` branch. The `master` branch tracks upstream. The store and release links below point to the original extension, which does not include this fork’s AI settings.
 
 1. Install a build from the `ai-translation` branch. This fork keeps the upstream extension IDs. Use a separate browser profile if you want to keep both versions installed.
-2. Enable lyrics translation and select a target language in **Language → Translation**. Open **Translation engine** and enter an OpenAI-compatible Chat Completions endpoint, model ID and API key if required.
+2. Enable lyrics translation and select a target language in **Language → Translation**. Open **Translation engine** and choose **Chat Completions** (default) or **Responses**. Enter an OpenAI-compatible base URL, model ID and API key if required. A full URL ending in `/chat/completions` or `/responses` selects the API automatically. Re-enter your key when switching endpoints.
 3. Choose **Default**, **Detailed** or **Custom**. Enable streaming if your provider supports it, then select **Save and use AI** and allow access to the provider.
 
 The built-in translator stays active until you choose AI. Your AI provider receives the lines that need translation, your instructions and any API key you supply. The provider may charge for requests. The extension stores the key and up to 10,000 compressed batches of translations in this browser profile, outside browser sync. You can clear the AI cache separately. [Translation privacy details](PRIVACY.md#23-optional-lyrics-translation)
@@ -252,7 +252,7 @@ Press F on your keyboard (with the window in focus) or hover over the player bar
 
 Enable the "Translations" option in extension settings and select your desired language from the dropdown.
 
-This fork also supports [AI translation and upstream updates](AI-TRANSLATION.md). Open **Language → Translation → Translation engine** to configure an OpenAI-compatible Chat Completions endpoint.
+This fork also supports [AI translation and upstream updates](AI-TRANSLATION.md). Open **Language → Translation → Translation engine** to configure an OpenAI-compatible Chat Completions or Responses endpoint.
 
 ### Can I contribute to Better Lyrics?
 

@@ -1,5 +1,11 @@
 import { warnBackground } from "@core/logger";
-import { getAiTranslationTimeoutMs, normalizeAiModel, parseAiEndpoint, type AiTranslationConfig } from "./config";
+import {
+  getAiTranslationTimeoutMs,
+  normalizeAiModel,
+  parseAiEndpoint,
+  type AiApi,
+  type AiTranslationConfig,
+} from "./config";
 import { buildAiTranslationPrompt } from "./prompt";
 import {
   AI_TRANSLATION_PORT,
@@ -15,7 +21,7 @@ import {
   type TranslationPreference,
 } from "./protocol";
 import { readCachedAiTranslation, readTranslationSettings, saveCachedAiTranslation } from "./storage";
-import { readAiTranslationStream } from "./stream";
+import { readAiTranslationStream, readResponsesText } from "./stream";
 
 const HTTP_ERRORS: Partial<Record<number, AiTranslationError>> = {
   400: "parameters",
@@ -95,22 +101,33 @@ function parseTranslatedLines(content: unknown, request: AiTranslationRequest): 
   return lines;
 }
 
-function requestBody(ai: AiTranslationConfig, openRouter: boolean, request: AiTranslationRequest) {
+function requestBody(ai: AiTranslationConfig, api: AiApi, openRouter: boolean, request: AiTranslationRequest) {
+  const model = normalizeAiModel(ai.model, openRouter);
+  const instructions = buildAiTranslationPrompt(ai);
+  const input = JSON.stringify({
+    targetLanguage: request.targetLanguage,
+    sourceLanguageHint: request.sourceLanguage,
+    lines: request.lines,
+  });
+  if (api === "responses") {
+    return {
+      model,
+      instructions,
+      input,
+      store: false,
+      temperature: ai.temperature,
+      reasoning: ai.reasoningEffort ? { effort: ai.reasoningEffort } : undefined,
+      max_output_tokens: ai.maxCompletionTokens,
+    };
+  }
   return {
-    model: normalizeAiModel(ai.model, openRouter),
+    model,
     temperature: ai.temperature,
     reasoning_effort: ai.reasoningEffort,
     max_completion_tokens: ai.maxCompletionTokens,
     messages: [
-      { role: "system", content: buildAiTranslationPrompt(ai) },
-      {
-        role: "user",
-        content: JSON.stringify({
-          targetLanguage: request.targetLanguage,
-          sourceLanguageHint: request.sourceLanguage,
-          lines: request.lines,
-        }),
-      },
+      { role: "system", content: instructions },
+      { role: "user", content: input },
     ],
   };
 }
@@ -130,7 +147,7 @@ async function translate(
     const endpoint = ai && parseAiEndpoint(ai.endpoint);
     if (!ai || !endpoint) return { status: "error", error: "connection" };
 
-    const payload = requestBody(ai, endpoint.openRouter, request);
+    const payload = requestBody(ai, endpoint.api, endpoint.openRouter, request);
     const cacheKey = await getTranslationCacheKey(endpoint.endpoint, JSON.stringify(payload));
     const cached = await readCachedAiTranslation(cacheKey).catch(() => {
       warnBackground("AI translation cache read failed");
@@ -183,11 +200,12 @@ async function translate(
           if (!line) throw new SyntaxError("Invalid streamed translation");
           if (line.text) send({ status: "progress", lines: [line] });
         },
-        resetTimeout
+        resetTimeout,
+        endpoint.api
       );
     } else {
       const json = await response.json();
-      content = json?.choices?.[0]?.message?.content;
+      content = endpoint.api === "responses" ? readResponsesText(json) : json?.choices?.[0]?.message?.content;
     }
     clearTimeout(timer);
     signal.throwIfAborted();

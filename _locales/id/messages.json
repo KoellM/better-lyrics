@@ -443,9 +443,13 @@
     "message": "Gagal memuat atau menerapkan pengaturan mesin terjemahan.",
     "description": "Translation settings storage error"
   },
+  "options_translation_aiApiType": {
+    "message": "Jenis API",
+    "description": "API type for AI translation"
+  },
   "options_translation_aiEndpoint": {
     "message": "URL dasar atau endpoint API",
-    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+    "description": "OpenAI-compatible API base URL or full Chat Completions or Responses endpoint"
   },
   "options_translation_aiModel": {
     "message": "ID model",
@@ -476,7 +480,7 @@
     "description": "Data disclosure shown before saving AI translation settings"
   },
   "options_translation_aiInvalidEndpoint": {
-    "message": "Masukkan URL dasar atau endpoint lengkap Chat Completions. Gunakan HTTPS, atau HTTP untuk localhost atau 127.0.0.1. Jangan sertakan kredensial, parameter kueri, atau fragmen URL.",
+    "message": "Masukkan URL dasar atau endpoint lengkap Chat Completions atau Responses. Gunakan HTTPS, atau HTTP untuk localhost atau 127.0.0.1. Jangan sertakan kredensial, parameter kueri, atau fragmen URL.",
     "description": "Invalid custom endpoint URL"
   },
   "options_translation_aiModelRequired": {

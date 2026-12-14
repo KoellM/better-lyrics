@@ -448,9 +448,13 @@
     "message": "Could not load or apply the translation engine settings.",
     "description": "Translation settings storage error"
   },
+  "options_translation_aiApiType": {
+    "message": "API type",
+    "description": "API type for AI translation"
+  },
   "options_translation_aiEndpoint": {
     "message": "API base URL or endpoint",
-    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+    "description": "OpenAI-compatible API base URL or full Chat Completions or Responses endpoint"
   },
   "options_translation_aiModel": {
     "message": "Model ID",
@@ -481,7 +485,7 @@
     "description": "Data disclosure shown before saving AI translation settings"
   },
   "options_translation_aiInvalidEndpoint": {
-    "message": "Enter a Chat Completions base URL or full endpoint. Use HTTPS, or HTTP on localhost or 127.0.0.1. Keep credentials, query parameters, and fragments out of the URL.",
+    "message": "Enter a base URL or the full Chat Completions or Responses endpoint. Use HTTPS, or HTTP on localhost or 127.0.0.1. Keep credentials, query parameters, and fragments out of the URL.",
     "description": "Invalid custom endpoint URL"
   },
   "options_translation_aiModelRequired": {

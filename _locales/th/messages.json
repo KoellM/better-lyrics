@@ -443,9 +443,13 @@
     "message": "โหลดหรือใช้การตั้งค่าเครื่องมือแปลไม่ได้",
     "description": "Translation settings storage error"
   },
+  "options_translation_aiApiType": {
+    "message": "ประเภท API",
+    "description": "API type for AI translation"
+  },
   "options_translation_aiEndpoint": {
     "message": "URL หลักหรือปลายทาง API",
-    "description": "OpenAI-compatible API base URL or Chat Completions URL"
+    "description": "OpenAI-compatible API base URL or full Chat Completions or Responses endpoint"
   },
   "options_translation_aiModel": {
     "message": "รหัสโมเดล",
@@ -476,7 +480,7 @@
     "description": "Data disclosure shown before saving AI translation settings"
   },
   "options_translation_aiInvalidEndpoint": {
-    "message": "ป้อน URL หลักหรือที่อยู่ปลายทางแบบเต็มของ Chat Completions ใช้ HTTPS หรือใช้ HTTP ได้เฉพาะกับ localhost หรือ 127.0.0.1 ห้ามใส่ข้อมูลเข้าสู่ระบบ พารามิเตอร์การค้นหา หรือส่วนต่อท้ายที่ขึ้นต้นด้วย # ใน URL",
+    "message": "ป้อน URL หลักหรือที่อยู่ปลายทางแบบเต็มของ Chat Completions หรือ Responses ใช้ HTTPS หรือใช้ HTTP ได้เฉพาะกับ localhost หรือ 127.0.0.1 ห้ามใส่ข้อมูลเข้าสู่ระบบ พารามิเตอร์การค้นหา หรือส่วนต่อท้ายที่ขึ้นต้นด้วย # ใน URL",
     "description": "Invalid custom endpoint URL"
   },
   "options_translation_aiModelRequired": {
